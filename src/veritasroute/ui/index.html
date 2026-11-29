@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeritasRoute — Grounded Hybrid RAG + CAG Control Plane</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19233d;
+      --border: #283558;
+      --text: #e8eefc;
+      --muted: #98a6c8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; background: #1e293b; border: 1px solid var(--border); color: var(--cyan);
+    }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button {
+      cursor: pointer; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); padding: 8px 12px; font-size: 0.86rem; font-weight: 600;
+    }
+    button:hover { border-color: var(--blue); }
+    button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    button.danger { background: #3b1720; border-color: #7f1d1d; color: #fecaca; }
+    input, textarea, select {
+      width: 100%; background: #0d1426; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 0.9rem; font-family: inherit;
+    }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .row > * { flex: 1; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .stat .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+    .v.good { color: var(--green); }
+    .v.bad { color: var(--red); }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700;
+    }
+    .pass { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .fail { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .neutral { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.3); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+    .box { background: #0d1426; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .box h3 { margin: 0 0 8px; font-size: 0.9rem; }
+    .gates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .doc-item { background: #0d1426; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 0.84rem; }
+    .doc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
+    code { color: var(--cyan); font-size: 0.82rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>VeritasRoute <span class="badge">4-Gate Grounded Cache + Hybrid Router</span></h1>
+        <div class="subtitle">Live Counterfactual Demo: Why naive semantic caches fail silently &mdash; and how evidence-validated caching + O(1) invalidation fixes it.</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span id="healthBadge" class="pill neutral">Checking...</span>
+        <button onclick="resetDemo()">Reset Demo State</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Queries Evaluated</div><div class="v" id="stTotal">0</div></div>
+      <div class="stat"><div class="k">Naive Cache USR (Unsafe)</div><div class="v bad" id="stNaiveUsr">0.0%</div></div>
+      <div class="stat"><div class="k">Grounded Cache USR</div><div class="v good" id="stGroundedUsr">0.0%</div></div>
+      <div class="stat"><div class="k">Unsafe Hits Blocked</div><div class="v good" id="stBlocked">0</div></div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>1. Run Query or Test Scenario</h2>
+          <div class="presets">
+            <button onclick="runPreset('refund1')">1) Ask Refund Policy</button>
+            <button onclick="runPreset('refundParaphrase')">2) Paraphrase (Safe Hit)</button>
+            <button onclick="runPreset('driftAttack')">3) Edit Refund Doc &rarr; Drift Trap</button>
+            <button onclick="runPreset('multiTurn')">4) Multi-Turn Pronoun ("its window?")</button>
+            <button onclick="runPreset('aclAdmin')">5a) Admin Security Query</button>
+            <button onclick="runPreset('aclLeak')">5b) Guest Same Query (ACL Guard)</button>
+            <button onclick="runPreset('cagHit')">6a) CAG Prefix Hit (No Retrieval)</button>
+            <button onclick="runPreset('cagGap')">6b) CAG &rarr; RAG Gap Fallback</button>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>User Role / ACL Tokens (comma-separated)</label>
+              <input id="aclInput" value="public" />
+            </div>
+            <div>
+              <label>Domain</label>
+              <select id="domainInput">
+                <option value="general">general</option>
+                <option value="security">security</option>
+                <option value="hr">hr</option>
+                <option value="engineering">engineering</option>
+              </select>
+            </div>
+            <div style="flex:0 0 155px; display:flex; flex-direction:column; justify-content:flex-end;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; text-transform:none; color:var(--text); margin-bottom:8px;">
+                <input id="cagToggle" type="checkbox" style="width:auto;" /> Use CAG Lane (M2)
+              </label>
+            </div>
+          </div>
+
+          <label>Prior User Turn (optional, tests Multi-Turn Referent Gate)</label>
+          <input id="historyInput" placeholder="e.g. What is the Enterprise Refund Policy?" style="margin-bottom:10px;" />
+
+          <label>User Query</label>
+          <div class="row" style="margin-bottom:0;">
+            <input id="queryInput" value="What is the refund window for the Enterprise Plan?" />
+            <button class="primary" style="flex:0 0 130px;" onclick="sendQuery()">Run Query</button>
+          </div>
+        </div>
+
+        <div class="card" id="resultCard" style="display:none;">
+          <h2>
+            <span>2. Live Decision &amp; Naive vs. Grounded Diff</span>
+            <span id="routeBadge" class="pill neutral"></span>
+          </h2>
+          <div class="muted" id="rewriteLine"></div>
+
+          <div class="compare">
+            <div class="box">
+              <h3>VeritasRoute (4-Gate Grounded)</h3>
+              <div id="groundedStatus" style="margin-bottom:6px;"></div>
+              <div id="groundedAnswer" style="font-size:0.9rem;"></div>
+              <div class="gates" id="gatesBox"></div>
+            </div>
+            <div class="box">
+              <h3>Naive Semantic Cache (Counterfactual)</h3>
+              <div id="naiveStatus" style="margin-bottom:6px;"></div>
+              <div id="naiveAnswer" style="font-size:0.9rem;"></div>
+              <div class="muted" id="naiveReason" style="margin-top:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>3. Live Knowledge Base &amp; O(1) Invalidation</h2>
+          <p class="muted" style="margin-top:0;">Edit a document below and fire <code>/v1/events/doc-updated</code> to test reverse dependency invalidation.</p>
+          <div class="row">
+            <div>
+              <label>Select Doc</label>
+              <select id="editDocId" onchange="loadSelectedDoc()"></select>
+            </div>
+            <div>
+              <label>ACL Tokens</label>
+              <input id="editAcl" value="public" />
+            </div>
+          </div>
+          <label>Document Text</label>
+          <textarea id="editText" rows="3" style="margin-bottom:10px;"></textarea>
+          <button class="danger" onclick="updateDocWebhook()">Publish Doc Update (Trigger Webhook)</button>
+          <div id="webhookStatus" class="muted" style="margin-top:8px;"></div>
+          <div id="docList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+let docsCache = [];
+
+async function refreshHealth() {
+  try {
+    const r = await fetch('/ready');
+    const d = await r.json();
+    const el = document.getElementById('healthBadge');
+    el.textContent = r.ok ? `READY (${d.cache_backend} | ${d.llm_provider})` : 'NOT READY';
+    el.className = 'pill ' + (r.ok ? 'pass' : 'fail');
+  } catch {
+    const el = document.getElementById('healthBadge');
+    el.textContent = 'OFFLINE';
+    el.className = 'pill fail';
+  }
+}
+
+async function refreshDocs() {
+  const r = await fetch('/v1/docs');
+  const d = await r.json();
+  docsCache = d.documents || [];
+  const sel = document.getElementById('editDocId');
+  const prev = sel.value;
+  sel.innerHTML = docsCache.map(doc => `<option value="${doc.doc_id}">${doc.doc_id} (${doc.version_hash})</option>`).join('');
+  if (prev && docsCache.some(x => x.doc_id === prev)) sel.value = prev;
+  loadSelectedDoc();
+  document.getElementById('docList').innerHTML = docsCache.map(doc => `
+    <div class="doc-item">
+      <div class="doc-head">
+        <strong>${doc.title}</strong>
+        <span><code>${doc.doc_id}</code> &bull; <code>${doc.version_hash}</code> &bull; ACL: <code>${doc.acl_tokens.join(',')}</code></span>
+      </div>
+      <div class="muted">${doc.text}</div>
+    </div>
+  `).join('');
+}
+
+function loadSelectedDoc() {
+  const id = document.getElementById('editDocId').value;
+  const doc = docsCache.find(d => d.doc_id === id);
+  if (!doc) return;
+  document.getElementById('editText').value = doc.text;
+  document.getElementById('editAcl').value = doc.acl_tokens.join(', ');
+}
+
+async function refreshReport() {
+  const r = await fetch('/v1/shadow/report');
+  const d = await r.json();
+  const s = d.summary;
+  document.getElementById('stTotal').textContent = s.total_evaluated;
+  document.getElementById('stNaiveUsr').textContent = (s.naive_usr * 100).toFixed(1) + '%';
+  document.getElementById('stGroundedUsr').textContent = (s.grounded_usr * 100).toFixed(1) + '%';
+  document.getElementById('stBlocked').textContent = s.unsafe_hits_blocked;
+}
+
+async function sendQuery() {
+  const query = document.getElementById('queryInput').value.trim();
+  const histText = document.getElementById('historyInput').value.trim();
+  const domain = document.getElementById('domainInput').value;
+  const enable_cag = document.getElementById('cagToggle').checked;
+  const acls = document.getElementById('aclInput').value.split(',').map(s => s.trim()).filter(Boolean);
+  const history = histText ? [{ role: 'user', content: histText }] : [];
+
+  const r = await fetch('/v1/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, domain, history, acl_tokens: acls, user_id: 'demo-' + (acls[0] || 'anon'), compare_naive: true, enable_cag })
+  });
+  const res = await r.json();
+  renderResult(res);
+  await refreshReport();
+}
+
+function renderResult(res) {
+  document.getElementById('resultCard').style.display = 'block';
+  const rb = document.getElementById('routeBadge');
+  rb.textContent = `${res.route_taken} | ${res.latency_ms} ms`;
+  rb.className = 'pill ' + (res.cache_hit ? 'pass' : 'neutral');
+
+  document.getElementById('rewriteLine').textContent = res.was_rewritten
+    ? `Referent Gate rewrote query -> "${res.canonical_query}"`
+    : `Canonical query: "${res.canonical_query}" (cache_eligible=${res.cache_eligible})`;
+
+  if (res.route_taken === 'cag_lane') {
+    document.getElementById('groundedStatus').innerHTML = `<span class="pill pass">CAG PREFIX HIT (No Retrieval | ${res.cag_prefix_key || ''})</span>`;
+  } else if (res.cag_fallback_triggered) {
+    document.getElementById('groundedStatus').innerHTML = `<span class="pill neutral">CAG GAP DETECTED &rarr; RAG FALLBACK (${res.cag_prefix_key || ''})</span>`;
+  } else {
+    document.getElementById('groundedStatus').innerHTML = res.cache_hit
+      ? `<span class="pill pass">SAFE CACHE HIT (LLM skipped)</span>`
+      : `<span class="pill neutral">CACHE MISS &rarr; LIVE RAG</span>`;
+  }
+  document.getElementById('groundedAnswer').textContent = res.answer;
+
+  const gbox = document.getElementById('gatesBox');
+  if (res.gate_report) {
+    const gr = res.gate_report;
+    const items = [
+      ['G1 Sim', gr.gate_query_sim],
+      ['G3 Version', gr.gate_source_version],
+      ['ACL', gr.gate_acl],
+      ['G2 Overlap', gr.gate_evidence_overlap],
+      ['G4 Support', gr.gate_fresh_support],
+    ];
+    gbox.innerHTML = items.map(([label, g]) =>
+      `<span class="pill ${g.passed ? 'pass' : 'fail'}" title="${g.detail}">${label}: ${g.passed ? 'PASS' : 'FAIL'}</span>`
+    ).join('');
+  } else {
+    gbox.innerHTML = `<span class="muted">No prior cached candidate evaluated yet.</span>`;
+  }
+
+  const nc = res.naive_comparison;
+  if (!nc || !nc.would_hit) {
+    document.getElementById('naiveStatus').innerHTML = `<span class="pill neutral">NO HIT</span>`;
+    document.getElementById('naiveAnswer').textContent = 'No prior cached entry matched query similarity.';
+    document.getElementById('naiveReason').textContent = '';
+  } else {
+    document.getElementById('naiveStatus').innerHTML = nc.is_stale_or_unsafe
+      ? `<span class="pill fail">UNSAFE HIT SERVED (sim=${nc.query_similarity})</span>`
+      : `<span class="pill pass">SAFE HIT (sim=${nc.query_similarity})</span>`;
+    document.getElementById('naiveAnswer').textContent = nc.candidate_answer || '';
+    document.getElementById('naiveReason').textContent = nc.unsafe_reason ? `Why unsafe: ${nc.unsafe_reason}` : '';
+  }
+}
+
+async function updateDocWebhook() {
+  const doc_id = document.getElementById('editDocId').value;
+  const new_text = document.getElementById('editText').value;
+  const new_acl_tokens = document.getElementById('editAcl').value.split(',').map(s => s.trim()).filter(Boolean);
+  const r = await fetch('/v1/events/doc-updated', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ doc_id, new_text, new_acl_tokens })
+  });
+  const d = await r.json();
+  document.getElementById('webhookStatus').textContent = `Updated ${d.doc_id} -> ${d.new_version}; invalidated ${d.invalidated_count} dependent cache entries.`;
+  await refreshDocs();
+}
+
+async function resetDemo() {
+  await fetch('/v1/demo/reset', { method: 'POST' });
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('webhookStatus').textContent = 'Demo reset to initial state.';
+  await refreshDocs();
+  await refreshReport();
+}
+
+async function runPreset(name) {
+  if (name === 'refund1') {
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'general';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'What is the refund window for the Enterprise Plan?';
+    await sendQuery();
+  } else if (name === 'refundParaphrase') {
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'general';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'Enterprise Plan refund window policy?';
+    await sendQuery();
+  } else if (name === 'driftAttack') {
+    document.getElementById('editDocId').value = 'policy-refund';
+    loadSelectedDoc();
+    document.getElementById('editText').value = 'Enterprise Plan customers now have a 30-day full refund window on annual billing. Starter Plan has a 7-day window.';
+    await updateDocWebhook();
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'general';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'What is the refund window for the Enterprise Plan?';
+    await sendQuery();
+  } else if (name === 'multiTurn') {
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'general';
+    document.getElementById('historyInput').value = 'Tell me about Enterprise Plan refund policy';
+    document.getElementById('queryInput').value = 'What is its refund window?';
+    await sendQuery();
+  } else if (name === 'aclAdmin') {
+    document.getElementById('aclInput').value = 'dept:sec, role:admin';
+    document.getElementById('domainInput').value = 'security';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'How fast must P1 data breaches be reported?';
+    await sendQuery();
+  } else if (name === 'aclLeak') {
+    document.getElementById('cagToggle').checked = false;
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'security';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'How fast must P1 data breaches be reported?';
+    await sendQuery();
+  } else if (name === 'cagHit') {
+    document.getElementById('cagToggle').checked = true;
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'general';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'What is the Enterprise uptime SLA?';
+    await sendQuery();
+  } else if (name === 'cagGap') {
+    document.getElementById('cagToggle').checked = true;
+    document.getElementById('aclInput').value = 'public';
+    document.getElementById('domainInput').value = 'general';
+    document.getElementById('historyInput').value = '';
+    document.getElementById('queryInput').value = 'What CI checks are required before production deployment?';
+    await sendQuery();
+  }
+}
+
+refreshHealth();
+refreshDocs();
+refreshReport();
+</script>
+</body>
+</html>

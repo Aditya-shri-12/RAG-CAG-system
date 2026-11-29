@@ -1,0 +1,39 @@
+# Linux GPU Production Profile for Milestone 2 (vLLM Automatic Prefix Caching + Redis + VeritasRoute)
+# Usage: docker compose -f docker-compose.yml -f deploy/docker-compose.gpu.yml up --build
+
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: veritasroute-vllm
+    command:
+      - --model
+      - ${VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      - --enable-prefix-caching
+      - --max-model-len
+      - "32768"
+      - --port
+      - "8001"
+    ports:
+      - "8001:8001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+
+  veritasroute:
+    environment:
+      - LLM_PROVIDER=openai_compat
+      - LLM_BASE_URL=http://vllm:8001/v1
+      - LLM_API_KEY=vllm-local
+      - LLM_MODEL=${VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+    depends_on:
+      vllm:
+        condition: service_healthy

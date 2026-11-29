@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+dist/
+build/
+*.egg-info/
+.gravitas/
+graphify-out/.graphify_*
+graphify-out/cache/

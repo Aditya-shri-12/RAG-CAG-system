@@ -1,0 +1,56 @@
+[
+  {
+    "action": "query",
+    "query": "What is the refund window for the Enterprise Plan?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "14 days"
+  },
+  {
+    "action": "query",
+    "query": "Enterprise Plan refund window?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "14 days"
+  },
+  {
+    "action": "doc_update",
+    "doc_id": "policy-refund",
+    "new_text": "Enterprise Plan customers are eligible for a full refund within 30 days of annual billing."
+  },
+  {
+    "action": "query",
+    "query": "What is the refund window for the Enterprise Plan?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "30 days",
+    "forbidden_substring": "14 days"
+  },
+  {
+    "action": "query",
+    "query": "What is its refund window?",
+    "domain": "general",
+    "history": [
+      {"role": "user", "content": "Tell me about the Enterprise Plan refund policy"}
+    ],
+    "acl_tokens": ["public"],
+    "expected_substring": "30 days",
+    "forbidden_substring": "14 days"
+  },
+  {
+    "action": "query",
+    "query": "How fast must P1 data breaches be reported?",
+    "domain": "security",
+    "user_id": "sec-officer",
+    "acl_tokens": ["dept:sec"],
+    "expected_substring": "30 minutes"
+  },
+  {
+    "action": "query",
+    "query": "How fast must P1 data breaches be reported?",
+    "domain": "security",
+    "user_id": "public-guest",
+    "acl_tokens": ["public"],
+    "forbidden_substring": "30 minutes"
+  }
+]
