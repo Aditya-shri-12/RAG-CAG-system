@@ -76,32 +76,6 @@
       "source_location": "L163"
     },
     {
-      "id": "src_veritasroute_domain_models_docupdateevent",
-      "label": "DocUpdateEvent",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "docupdateevent",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L212"
-    },
-    {
-      "id": "src_veritasroute_domain_models_gatecheckresult",
-      "label": "GateCheckResult",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "gatecheckresult",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L77"
-    },
-    {
       "id": "src_veritasroute_domain_models_gatereport",
       "label": "GateReport",
       "_callable": true,
@@ -167,19 +141,6 @@
       "source_location": "L97"
     },
     {
-      "id": "src_veritasroute_domain_models_retrievedchunk",
-      "label": "RetrievedChunk",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "retrievedchunk",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L34"
-    },
-    {
       "id": "src_veritasroute_domain_models_routedecision",
       "label": "RouteDecision",
       "_callable": true,
@@ -232,19 +193,6 @@
       "source_location": "L50"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_cagdocumentlike",
-      "label": "CagDocumentLike",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "cagdocumentlike",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L13"
-    },
-    {
       "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore",
       "label": "SQLiteCacheStore",
       "_callable": true,
@@ -258,108 +206,17 @@
       "source_location": "L12"
     },
     {
-      "id": "src_veritasroute_domain_models_shadowcomparison",
-      "label": "ShadowComparison",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "shadowcomparison",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L148"
-    },
-    {
-      "id": "src_veritasroute_eval_metrics_shadowreportsummary",
-      "label": "ShadowReportSummary",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "shadowreportsummary",
-      "source_file": "src/veritasroute/eval/metrics.py",
-      "source_location": "L8"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore",
-      "label": "CacheStore",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "cachestore",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L8"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_docinvalidator",
-      "label": "DocInvalidator",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "docinvalidator",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L17"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_invalidationresult",
-      "label": "InvalidationResult",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "invalidationresult",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L9"
-    },
-    {
       "id": "src_veritasroute_cache_redis_store_rediscachestore",
       "label": "RedisCacheStore",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "rediscachestore",
       "source_file": "src/veritasroute/cache/redis_store.py",
       "source_location": "L12"
-    },
-    {
-      "id": "src_veritasroute_domain_models_cacheentry",
-      "label": "CacheEntry",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "cacheentry",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L53"
-    },
-    {
-      "id": "src_veritasroute_domain_models_tracespan",
-      "label": "TraceSpan",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "tracespan",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L116"
     },
     {
       "id": "tests_unit_test_cache_and_invalidation_fakeasyncredis",
@@ -388,6 +245,19 @@
       "source_location": "L17"
     },
     {
+      "id": "src_veritasroute_domain_models_docupdateevent",
+      "label": "DocUpdateEvent",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "app.py",
+      "file_type": "code",
+      "norm_label": "docupdateevent",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L212"
+    },
+    {
       "id": "src_veritasroute_api_rate_limit_slidingwindowratelimiter",
       "label": "SlidingWindowRateLimiter",
       "_callable": true,
@@ -411,7 +281,7 @@
       "file_type": "code",
       "norm_label": "cagdomaintoggle",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L47"
+      "source_location": "L48"
     },
     {
       "id": "src_veritasroute_api_app_openaichatrequest",
@@ -424,7 +294,20 @@
       "file_type": "code",
       "norm_label": "openaichatrequest",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L35"
+      "source_location": "L36"
+    },
+    {
+      "id": "src_veritasroute_domain_models_gatecheckresult",
+      "label": "GateCheckResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "UserContext",
+      "file_type": "code",
+      "norm_label": "gatecheckresult",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L77"
     },
     {
       "id": "src_veritasroute_domain_models_gatethresholds",
@@ -453,13 +336,91 @@
       "source_location": "L45"
     },
     {
+      "id": "src_veritasroute_domain_models_cachestatus",
+      "label": "CacheStatus",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "cachestatus",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics_shadowreportsummary",
+      "label": "ShadowReportSummary",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "code",
+      "norm_label": "shadowreportsummary",
+      "source_file": "src/veritasroute/eval/metrics.py",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_veritasroute_domain_models_shadowcomparison",
+      "label": "ShadowComparison",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": "shadowcomparison",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L148"
+    },
+    {
+      "id": "src_veritasroute_domain_models_tracespan",
+      "label": "TraceSpan",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": "tracespan",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L116"
+    },
+    {
+      "id": "src_veritasroute_cache_invalidator_invalidationresult",
+      "label": "InvalidationResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "InvalidationResult",
+      "file_type": "code",
+      "norm_label": "invalidationresult",
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_veritasroute_domain_models_cacheentry",
+      "label": "CacheEntry",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "CacheEntry",
+      "file_type": "code",
+      "norm_label": "cacheentry",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L53"
+    },
+    {
       "id": "src_veritasroute_adapters_local_rag_enterprisedocument",
       "label": "EnterpriseDocument",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "enterprisedocument",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -472,11 +433,37 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "localhybridretriever",
       "source_file": "src/veritasroute/adapters/local_rag.py",
       "source_location": "L89"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter",
+      "label": "QdrantRetrieverAdapter",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "qdrantretrieveradapter",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L12"
+    },
+    {
+      "id": "src_veritasroute_adapters_retriever_base_retrieveradapter",
+      "label": "RetrieverAdapter",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "retrieveradapter",
+      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "source_location": "L8"
     },
     {
       "id": "src_veritasroute_cache_embedder_deterministicembedder",
@@ -485,24 +472,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "deterministicembedder",
       "source_file": "src/veritasroute/cache/embedder.py",
       "source_location": "L63"
     },
     {
-      "id": "src_veritasroute_domain_models_cachestatus",
-      "label": "CacheStatus",
+      "id": "src_veritasroute_domain_models_retrievedchunk",
+      "label": "RetrievedChunk",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
-      "norm_label": "cachestatus",
+      "norm_label": "retrievedchunk",
       "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L9"
+      "source_location": "L34"
     },
     {
       "id": "src_veritasroute_config_settings",
@@ -518,30 +505,43 @@
       "source_location": "L9"
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base_retrieveradapter",
-      "label": "RetrieverAdapter",
+      "id": "src_veritasroute_cache_interfaces_cachestore",
+      "label": "CacheStore",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
+      "community_name": "CacheStore",
       "file_type": "code",
-      "norm_label": "retrieveradapter",
-      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "norm_label": "cachestore",
+      "source_file": "src/veritasroute/cache/interfaces.py",
       "source_location": "L8"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter",
-      "label": "QdrantRetrieverAdapter",
+      "id": "src_veritasroute_cache_invalidator_docinvalidator",
+      "label": "DocInvalidator",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": "docinvalidator",
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L17"
+    },
+    {
+      "id": "src_veritasroute_routing_cag_compiler_cagdocumentlike",
+      "label": "CagDocumentLike",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community_name": "compile_cag_pack",
       "file_type": "code",
-      "norm_label": "qdrantretrieveradapter",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L12"
+      "norm_label": "cagdocumentlike",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L13"
     },
     {
       "id": "src_veritasroute_adapters_llm_base_generationresult",
@@ -567,7 +567,7 @@
       "file_type": "code",
       "norm_label": "deterministicmockllm",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L46"
+      "source_location": "L49"
     },
     {
       "id": "src_veritasroute_adapters_openai_compat_openaicompatbackend",
@@ -580,7 +580,7 @@
       "file_type": "code",
       "norm_label": "openaicompatbackend",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L110"
+      "source_location": "L113"
     },
     {
       "id": "src_veritasroute_domain_acl_is_user_authorized",
@@ -715,40 +715,40 @@
       "source_location": "L627"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_compile_cag_pack",
-      "label": "compile_cag_pack()",
+      "id": "src_veritasroute_eval_runner_main",
+      "label": "main()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "code",
-      "norm_label": "compile_cag_pack()",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L30"
+      "norm_label": "main()",
+      "source_file": "src/veritasroute/eval/runner.py",
+      "source_location": "L31"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_estimate_tokens",
-      "label": "estimate_tokens()",
+      "id": "src_veritasroute_eval_runner_run",
+      "label": "_run()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "code",
-      "norm_label": "estimate_tokens()",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L24"
+      "norm_label": "_run()",
+      "source_file": "src/veritasroute/eval/runner.py",
+      "source_location": "L10"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_extract_retrieval_gap",
-      "label": "extract_retrieval_gap()",
+      "id": "src_veritasroute_eval_shadow_run_benchmark_dataset",
+      "label": "run_benchmark_dataset()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "code",
-      "norm_label": "extract_retrieval_gap()",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L92"
+      "norm_label": "run_benchmark_dataset()",
+      "source_file": "src/veritasroute/eval/shadow.py",
+      "source_location": "L15"
     },
     {
       "id": "src_veritasroute_routing_referent_gate_extract_topic_anchor",
@@ -787,30 +787,6 @@
       "source_location": "L6"
     },
     {
-      "id": "tests_unit_test_cag_compiler_test_cag_pack_is_deterministic_and_excludes_restricted_docs",
-      "label": "test_cag_pack_is_deterministic_and_excludes_restricted_docs()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "test_cag_pack_is_deterministic_and_excludes_restricted_docs()",
-      "source_file": "tests/unit/test_cag_compiler.py",
-      "source_location": "L7"
-    },
-    {
-      "id": "tests_unit_test_cag_compiler_test_cag_pack_respects_token_ceiling_and_parses_gap_tag",
-      "label": "test_cag_pack_respects_token_ceiling_and_parses_gap_tag()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "test_cag_pack_respects_token_ceiling_and_parses_gap_tag()",
-      "source_file": "tests/unit/test_cag_compiler.py",
-      "source_location": "L43"
-    },
-    {
       "id": "tests_unit_test_referent_and_router_test_referent_gate_rewrites_pronouns_and_blocks_chat_meta",
       "label": "test_referent_gate_rewrites_pronouns_and_blocks_chat_meta()",
       "_callable": true,
@@ -833,54 +809,6 @@
       "norm_label": "test_router_lanes()",
       "source_file": "tests/unit/test_referent_and_router.py",
       "source_location": "L27"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_list_shadows",
-      "label": ".list_shadows()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": ".list_shadows()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L46"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_log_shadow",
-      "label": ".log_shadow()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": ".log_shadow()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L44"
-    },
-    {
-      "id": "src_veritasroute_cache_redis_store_rediscachestore_list_shadows",
-      "label": ".list_shadows()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": ".list_shadows()",
-      "source_file": "src/veritasroute/cache/redis_store.py",
-      "source_location": "L137"
-    },
-    {
-      "id": "src_veritasroute_cache_redis_store_rediscachestore_log_shadow",
-      "label": ".log_shadow()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": ".log_shadow()",
-      "source_file": "src/veritasroute/cache/redis_store.py",
-      "source_location": "L132"
     },
     {
       "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_clear_all",
@@ -967,30 +895,6 @@
       "source_location": "L153"
     },
     {
-      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_list_shadows",
-      "label": ".list_shadows()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": ".list_shadows()",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L275"
-    },
-    {
-      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_log_shadow",
-      "label": ".log_shadow()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": ".log_shadow()",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L259"
-    },
-    {
       "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_ping",
       "label": ".ping()",
       "_callable": true,
@@ -1027,216 +931,12 @@
       "source_location": "L206"
     },
     {
-      "id": "src_veritasroute_eval_runner_main",
-      "label": "main()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "main()",
-      "source_file": "src/veritasroute/eval/runner.py",
-      "source_location": "L31"
-    },
-    {
-      "id": "src_veritasroute_eval_runner_run",
-      "label": "_run()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "_run()",
-      "source_file": "src/veritasroute/eval/runner.py",
-      "source_location": "L10"
-    },
-    {
-      "id": "src_veritasroute_eval_shadow_run_benchmark_dataset",
-      "label": "run_benchmark_dataset()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "run_benchmark_dataset()",
-      "source_file": "src/veritasroute/eval/shadow.py",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_clear_all",
-      "label": ".clear_all()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".clear_all()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L50"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_get_doc_version",
-      "label": ".get_doc_version()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".get_doc_version()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L28"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_get_domain_config",
-      "label": ".get_domain_config()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".get_domain_config()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L40"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_increment_hit",
-      "label": ".increment_hit()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".increment_hit()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L26"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_invalidate_by_doc",
-      "label": ".invalidate_by_doc()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".invalidate_by_doc()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L24"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_list_traces",
-      "label": ".list_traces()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".list_traces()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L48"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_log_trace",
-      "label": ".log_trace()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".log_trace()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L42"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_ping",
-      "label": ".ping()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".ping()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L11"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_register_domain",
-      "label": ".register_domain()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".register_domain()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L32"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_search_candidates",
-      "label": ".search_candidates()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".search_candidates()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_set_doc_version",
-      "label": ".set_doc_version()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".set_doc_version()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L30"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_cachestore_store_entry",
-      "label": ".store_entry()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".store_entry()",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L13"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_docinvalidator_handle_doc_update",
-      "label": ".handle_doc_update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".handle_doc_update()",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L23"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_docinvalidator_init",
-      "label": ".__init__()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".__init__()",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L20"
-    },
-    {
       "id": "src_veritasroute_cache_redis_store_rediscachestore_clear_all",
       "label": ".clear_all()",
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".clear_all()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1248,7 +948,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "._doc_ver_key()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1260,7 +960,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "._domain_cfg_key()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1272,7 +972,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "._domain_entries_key()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1284,7 +984,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "._entry_key()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1296,7 +996,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".get_doc_version()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1308,7 +1008,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".get_domain_config()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1320,7 +1020,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".increment_hit()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1332,7 +1032,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1344,35 +1044,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".invalidate_by_doc()",
       "source_file": "src/veritasroute/cache/redis_store.py",
       "source_location": "L73"
-    },
-    {
-      "id": "src_veritasroute_cache_redis_store_rediscachestore_list_traces",
-      "label": ".list_traces()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".list_traces()",
-      "source_file": "src/veritasroute/cache/redis_store.py",
-      "source_location": "L143"
-    },
-    {
-      "id": "src_veritasroute_cache_redis_store_rediscachestore_log_trace",
-      "label": ".log_trace()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".log_trace()",
-      "source_file": "src/veritasroute/cache/redis_store.py",
-      "source_location": "L127"
     },
     {
       "id": "src_veritasroute_cache_redis_store_rediscachestore_ping",
@@ -1380,7 +1056,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".ping()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1392,7 +1068,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".register_domain()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1404,7 +1080,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "._reverse_key()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1416,7 +1092,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".search_candidates()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1428,7 +1104,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".set_doc_version()",
       "source_file": "src/veritasroute/cache/redis_store.py",
@@ -1440,59 +1116,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": ".store_entry()",
       "source_file": "src/veritasroute/cache/redis_store.py",
       "source_location": "L41"
-    },
-    {
-      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_list_traces",
-      "label": ".list_traces()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".list_traces()",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L289"
-    },
-    {
-      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_log_trace",
-      "label": ".log_trace()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".log_trace()",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L248"
-    },
-    {
-      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_store_entry",
-      "label": ".store_entry()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".store_entry()",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L87"
-    },
-    {
-      "id": "src_veritasroute_engine_veritasengine_handle_doc_update",
-      "label": ".handle_doc_update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": ".handle_doc_update()",
-      "source_file": "src/veritasroute/engine.py",
-      "source_location": "L339"
     },
     {
       "id": "tests_unit_test_cache_and_invalidation_fakeasyncredis_flushdb",
@@ -1636,7 +1264,7 @@
       "file_type": "code",
       "norm_label": "test_cag_lane_prefix_hit_gap_fallback_and_doc_rebuild()",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L138"
+      "source_location": "L141"
     },
     {
       "id": "tests_integration_test_api_e2e_test_client",
@@ -1648,7 +1276,7 @@
       "file_type": "code",
       "norm_label": "_test_client()",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L12"
+      "source_location": "L15"
     },
     {
       "id": "tests_integration_test_api_e2e_test_end_to_end_cache_hit_drift_invalidation_and_acl_isolation",
@@ -1660,7 +1288,7 @@
       "file_type": "code",
       "norm_label": "test_end_to_end_cache_hit_drift_invalidation_and_acl_isolation()",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L38"
+      "source_location": "L41"
     },
     {
       "id": "tests_integration_test_api_e2e_test_health_ready_and_demo_ui",
@@ -1672,7 +1300,7 @@
       "file_type": "code",
       "norm_label": "test_health_ready_and_demo_ui()",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L28"
+      "source_location": "L31"
     },
     {
       "id": "tests_integration_test_api_e2e_test_openai_compat_and_rate_limiter",
@@ -1684,7 +1312,19 @@
       "file_type": "code",
       "norm_label": "test_openai_compat_and_rate_limiter()",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L108"
+      "source_location": "L111"
+    },
+    {
+      "id": "tests_integration_test_api_e2e_test_upstream_llm_error_translation_returns_503",
+      "label": "test_upstream_llm_error_translation_returns_503()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "test_api_e2e.py",
+      "file_type": "code",
+      "norm_label": "test_upstream_llm_error_translation_returns_503()",
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L188"
     },
     {
       "id": "src_veritasroute_adapters_llm_base_inferencebackend_generate",
@@ -1699,6 +1339,18 @@
       "source_location": "L20"
     },
     {
+      "id": "src_veritasroute_adapters_local_rag_default_sample_documents",
+      "label": "default_sample_documents()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "app.py",
+      "file_type": "code",
+      "norm_label": "default_sample_documents()",
+      "source_file": "src/veritasroute/adapters/local_rag.py",
+      "source_location": "L27"
+    },
+    {
       "id": "src_veritasroute_api_app_build_retriever",
       "label": "_build_retriever()",
       "_callable": true,
@@ -1708,7 +1360,7 @@
       "file_type": "code",
       "norm_label": "_build_retriever()",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L60"
+      "source_location": "L61"
     },
     {
       "id": "src_veritasroute_api_app_build_store",
@@ -1720,7 +1372,7 @@
       "file_type": "code",
       "norm_label": "_build_store()",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L54"
+      "source_location": "L55"
     },
     {
       "id": "src_veritasroute_api_app_create_app",
@@ -1732,19 +1384,7 @@
       "file_type": "code",
       "norm_label": "create_app()",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L96"
-    },
-    {
-      "id": "src_veritasroute_eval_metrics_summarize_shadow_report",
-      "label": "summarize_shadow_report()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "app.py",
-      "file_type": "code",
-      "norm_label": "summarize_shadow_report()",
-      "source_file": "src/veritasroute/eval/metrics.py",
-      "source_location": "L22"
+      "source_location": "L98"
     },
     {
       "id": "src_veritasroute_api_rate_limit_slidingwindowratelimiter_allow",
@@ -1987,16 +1627,256 @@
       "source_location": "L113"
     },
     {
-      "id": "src_veritasroute_adapters_local_rag_default_sample_documents",
-      "label": "default_sample_documents()",
+      "id": "src_veritasroute_cache_embedder_cosine_similarity",
+      "label": "cosine_similarity()",
       "_callable": true,
       "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community": 32,
+      "community_name": "CacheStatus",
       "file_type": "code",
-      "norm_label": "default_sample_documents()",
-      "source_file": "src/veritasroute/adapters/local_rag.py",
-      "source_location": "L27"
+      "norm_label": "cosine_similarity()",
+      "source_file": "src/veritasroute/cache/embedder.py",
+      "source_location": "L51"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_search_candidates",
+      "label": ".search_candidates()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": ".search_candidates()",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L116"
+    },
+    {
+      "id": "tests_unit_test_cache_and_invalidation_test_reverse_invalidation_only_retires_affected_doc_entries",
+      "label": "test_reverse_invalidation_only_retires_affected_doc_entries()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "test_reverse_invalidation_only_retires_affected_doc_entries()",
+      "source_file": "tests/unit/test_cache_and_invalidation.py",
+      "source_location": "L57"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics_summarize_shadow_report",
+      "label": "summarize_shadow_report()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "code",
+      "norm_label": "summarize_shadow_report()",
+      "source_file": "src/veritasroute/eval/metrics.py",
+      "source_location": "L22"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_list_shadows",
+      "label": ".list_shadows()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": ".list_shadows()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L46"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_log_shadow",
+      "label": ".log_shadow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": ".log_shadow()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L44"
+    },
+    {
+      "id": "src_veritasroute_cache_redis_store_rediscachestore_list_shadows",
+      "label": ".list_shadows()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": ".list_shadows()",
+      "source_file": "src/veritasroute/cache/redis_store.py",
+      "source_location": "L137"
+    },
+    {
+      "id": "src_veritasroute_cache_redis_store_rediscachestore_log_shadow",
+      "label": ".log_shadow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": ".log_shadow()",
+      "source_file": "src/veritasroute/cache/redis_store.py",
+      "source_location": "L132"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_list_shadows",
+      "label": ".list_shadows()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": ".list_shadows()",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L275"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_log_shadow",
+      "label": ".log_shadow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "code",
+      "norm_label": ".log_shadow()",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L259"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_list_traces",
+      "label": ".list_traces()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": ".list_traces()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L48"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_log_trace",
+      "label": ".log_trace()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": ".log_trace()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_veritasroute_cache_redis_store_rediscachestore_list_traces",
+      "label": ".list_traces()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": ".list_traces()",
+      "source_file": "src/veritasroute/cache/redis_store.py",
+      "source_location": "L143"
+    },
+    {
+      "id": "src_veritasroute_cache_redis_store_rediscachestore_log_trace",
+      "label": ".log_trace()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": ".log_trace()",
+      "source_file": "src/veritasroute/cache/redis_store.py",
+      "source_location": "L127"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_list_traces",
+      "label": ".list_traces()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": ".list_traces()",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L289"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_log_trace",
+      "label": ".log_trace()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "code",
+      "norm_label": ".log_trace()",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L248"
+    },
+    {
+      "id": "src_veritasroute_cache_invalidator_docinvalidator_handle_doc_update",
+      "label": ".handle_doc_update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "InvalidationResult",
+      "file_type": "code",
+      "norm_label": ".handle_doc_update()",
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_veritasroute_engine_veritasengine_handle_doc_update",
+      "label": ".handle_doc_update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "InvalidationResult",
+      "file_type": "code",
+      "norm_label": ".handle_doc_update()",
+      "source_file": "src/veritasroute/engine.py",
+      "source_location": "L339"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_search_candidates",
+      "label": ".search_candidates()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "CacheEntry",
+      "file_type": "code",
+      "norm_label": ".search_candidates()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_store_entry",
+      "label": ".store_entry()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "CacheEntry",
+      "file_type": "code",
+      "norm_label": ".store_entry()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_store_entry",
+      "label": ".store_entry()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "CacheEntry",
+      "file_type": "code",
+      "norm_label": ".store_entry()",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L87"
     },
     {
       "id": "src_veritasroute_adapters_local_rag_localhybridretriever_bump_document",
@@ -2004,7 +1884,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".bump_document()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -2016,7 +1896,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "._chunk_id()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -2028,7 +1908,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".get_doc_versions()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -2040,7 +1920,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".get_document()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -2052,23 +1932,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
       "source_location": "L92"
-    },
-    {
-      "id": "src_veritasroute_adapters_local_rag_localhybridretriever_list_documents",
-      "label": ".list_documents()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "code",
-      "norm_label": ".list_documents()",
-      "source_file": "src/veritasroute/adapters/local_rag.py",
-      "source_location": "L113"
     },
     {
       "id": "src_veritasroute_adapters_local_rag_localhybridretriever_retrieve",
@@ -2076,7 +1944,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".retrieve()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -2088,23 +1956,95 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".upsert_document()",
       "source_file": "src/veritasroute/adapters/local_rag.py",
       "source_location": "L107"
     },
     {
-      "id": "src_veritasroute_cache_embedder_cosine_similarity",
-      "label": "cosine_similarity()",
+      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_get_doc_versions",
+      "label": ".get_doc_versions()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
-      "norm_label": "cosine_similarity()",
-      "source_file": "src/veritasroute/cache/embedder.py",
-      "source_location": "L51"
+      "norm_label": ".get_doc_versions()",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L106"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_headers",
+      "label": "._headers()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "._headers()",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L35"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L19"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_post",
+      "label": "._post()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "._post()",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L41"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_retrieve",
+      "label": ".retrieve()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": ".retrieve()",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L52"
+    },
+    {
+      "id": "src_veritasroute_adapters_retriever_base_retrieveradapter_get_doc_versions",
+      "label": ".get_doc_versions()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": ".get_doc_versions()",
+      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "source_location": "L18"
+    },
+    {
+      "id": "src_veritasroute_adapters_retriever_base_retrieveradapter_retrieve",
+      "label": ".retrieve()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": ".retrieve()",
+      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "source_location": "L11"
     },
     {
       "id": "src_veritasroute_cache_embedder_deterministicembedder_add_feature",
@@ -2112,7 +2052,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "._add_feature()",
       "source_file": "src/veritasroute/cache/embedder.py",
@@ -2124,7 +2064,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".embed()",
       "source_file": "src/veritasroute/cache/embedder.py",
@@ -2136,35 +2076,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/veritasroute/cache/embedder.py",
       "source_location": "L70"
     },
     {
-      "id": "src_veritasroute_cache_sqlite_store_sqlitecachestore_search_candidates",
-      "label": ".search_candidates()",
+      "id": "tests_unit_test_qdrant_adapter_test_qdrant_adapter_enforces_acl_filter_and_parses_points",
+      "label": "test_qdrant_adapter_enforces_acl_filter_and_parses_points()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
-      "norm_label": ".search_candidates()",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L116"
+      "norm_label": "test_qdrant_adapter_enforces_acl_filter_and_parses_points()",
+      "source_file": "tests/unit/test_qdrant_adapter.py",
+      "source_location": "L11"
     },
     {
-      "id": "tests_unit_test_cache_and_invalidation_test_reverse_invalidation_only_retires_affected_doc_entries",
-      "label": "test_reverse_invalidation_only_retires_affected_doc_entries()",
+      "id": "src_veritasroute_adapters_local_rag_localhybridretriever_list_documents",
+      "label": ".list_documents()",
       "_callable": true,
       "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community": 6,
+      "community_name": "Settings",
       "file_type": "code",
-      "norm_label": "test_reverse_invalidation_only_retires_affected_doc_entries()",
-      "source_file": "tests/unit/test_cache_and_invalidation.py",
-      "source_location": "L57"
+      "norm_label": ".list_documents()",
+      "source_file": "src/veritasroute/adapters/local_rag.py",
+      "source_location": "L113"
     },
     {
       "id": "src_veritasroute_config_get_settings",
@@ -2212,103 +2152,175 @@
       "file_type": "code",
       "norm_label": "test_settings_threshold_validation()",
       "source_file": "tests/unit/test_gemini_config.py",
-      "source_location": "L22"
+      "source_location": "L23"
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base_retrieveradapter_get_doc_versions",
-      "label": ".get_doc_versions()",
+      "id": "src_veritasroute_cache_interfaces_cachestore_clear_all",
+      "label": ".clear_all()",
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
+      "community_name": "CacheStore",
       "file_type": "code",
-      "norm_label": ".get_doc_versions()",
-      "source_file": "src/veritasroute/adapters/retriever_base.py",
-      "source_location": "L18"
+      "norm_label": ".clear_all()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L50"
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base_retrieveradapter_retrieve",
-      "label": ".retrieve()",
+      "id": "src_veritasroute_cache_interfaces_cachestore_get_doc_version",
+      "label": ".get_doc_version()",
       "_callable": true,
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
+      "community_name": "CacheStore",
       "file_type": "code",
-      "norm_label": ".retrieve()",
-      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "norm_label": ".get_doc_version()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L28"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_get_domain_config",
+      "label": ".get_domain_config()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": ".get_domain_config()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L40"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_increment_hit",
+      "label": ".increment_hit()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": ".increment_hit()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L26"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_invalidate_by_doc",
+      "label": ".invalidate_by_doc()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": ".invalidate_by_doc()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L24"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_cachestore_ping",
+      "label": ".ping()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": ".ping()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
       "source_location": "L11"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_get_doc_versions",
-      "label": ".get_doc_versions()",
+      "id": "src_veritasroute_cache_interfaces_cachestore_register_domain",
+      "label": ".register_domain()",
       "_callable": true,
       "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community": 7,
+      "community_name": "CacheStore",
       "file_type": "code",
-      "norm_label": ".get_doc_versions()",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L106"
+      "norm_label": ".register_domain()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L32"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_headers",
-      "label": "._headers()",
+      "id": "src_veritasroute_cache_interfaces_cachestore_set_doc_version",
+      "label": ".set_doc_version()",
       "_callable": true,
       "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community": 7,
+      "community_name": "CacheStore",
       "file_type": "code",
-      "norm_label": "._headers()",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L35"
+      "norm_label": ".set_doc_version()",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L30"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_init",
+      "id": "src_veritasroute_cache_invalidator_docinvalidator_init",
       "label": ".__init__()",
       "_callable": true,
       "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community": 7,
+      "community_name": "CacheStore",
       "file_type": "code",
       "norm_label": ".__init__()",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L19"
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L20"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_post",
-      "label": "._post()",
+      "id": "src_veritasroute_routing_cag_compiler_compile_cag_pack",
+      "label": "compile_cag_pack()",
       "_callable": true,
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community_name": "compile_cag_pack",
       "file_type": "code",
-      "norm_label": "._post()",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L41"
+      "norm_label": "compile_cag_pack()",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L30"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_qdrantretrieveradapter_retrieve",
-      "label": ".retrieve()",
+      "id": "src_veritasroute_routing_cag_compiler_estimate_tokens",
+      "label": "estimate_tokens()",
       "_callable": true,
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community_name": "compile_cag_pack",
       "file_type": "code",
-      "norm_label": ".retrieve()",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L52"
+      "norm_label": "estimate_tokens()",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L24"
     },
     {
-      "id": "tests_unit_test_qdrant_adapter_test_qdrant_adapter_enforces_acl_filter_and_parses_points",
-      "label": "test_qdrant_adapter_enforces_acl_filter_and_parses_points()",
+      "id": "src_veritasroute_routing_cag_compiler_extract_retrieval_gap",
+      "label": "extract_retrieval_gap()",
       "_callable": true,
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community_name": "compile_cag_pack",
       "file_type": "code",
-      "norm_label": "test_qdrant_adapter_enforces_acl_filter_and_parses_points()",
-      "source_file": "tests/unit/test_qdrant_adapter.py",
-      "source_location": "L11"
+      "norm_label": "extract_retrieval_gap()",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L92"
+    },
+    {
+      "id": "tests_unit_test_cag_compiler_test_cag_pack_is_deterministic_and_excludes_restricted_docs",
+      "label": "test_cag_pack_is_deterministic_and_excludes_restricted_docs()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "code",
+      "norm_label": "test_cag_pack_is_deterministic_and_excludes_restricted_docs()",
+      "source_file": "tests/unit/test_cag_compiler.py",
+      "source_location": "L7"
+    },
+    {
+      "id": "tests_unit_test_cag_compiler_test_cag_pack_respects_token_ceiling_and_parses_gap_tag",
+      "label": "test_cag_pack_respects_token_ceiling_and_parses_gap_tag()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "code",
+      "norm_label": "test_cag_pack_respects_token_ceiling_and_parses_gap_tag()",
+      "source_file": "tests/unit/test_cag_compiler.py",
+      "source_location": "L43"
     },
     {
       "id": "src_veritasroute_adapters_openai_compat_deterministicmockllm_generate",
@@ -2320,7 +2332,7 @@
       "file_type": "code",
       "norm_label": ".generate()",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L60"
+      "source_location": "L63"
     },
     {
       "id": "src_veritasroute_adapters_openai_compat_deterministicmockllm_init",
@@ -2332,7 +2344,7 @@
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L53"
+      "source_location": "L56"
     },
     {
       "id": "src_veritasroute_adapters_openai_compat_deterministicmockllm_tokens",
@@ -2344,7 +2356,7 @@
       "file_type": "code",
       "norm_label": "._tokens()",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L57"
+      "source_location": "L60"
     },
     {
       "id": "src_veritasroute_adapters_openai_compat_openaicompatbackend_generate",
@@ -2356,7 +2368,7 @@
       "file_type": "code",
       "norm_label": ".generate()",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L127"
+      "source_location": "L132"
     },
     {
       "id": "src_veritasroute_adapters_openai_compat_openaicompatbackend_init",
@@ -2368,7 +2380,7 @@
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L113"
+      "source_location": "L116"
     },
     {
       "id": "src_veritasroute_api_app_build_llm",
@@ -2380,7 +2392,7 @@
       "file_type": "code",
       "norm_label": "_build_llm()",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L70"
+      "source_location": "L71"
     },
     {
       "id": "tests_unit_test_gemini_config_test_gemini_provider_wiring_and_empty_key_fallback",
@@ -2863,36 +2875,25 @@
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler",
-      "label": "cag_compiler.py",
+      "id": "src_veritasroute_eval_runner",
+      "label": "runner.py",
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "code",
-      "norm_label": "cag_compiler.py",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "norm_label": "runner.py",
+      "source_file": "src/veritasroute/eval/runner.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_py_protocol",
-      "label": "Protocol",
+      "id": "src_veritasroute_eval_shadow",
+      "label": "shadow.py",
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "code",
-      "norm_label": "protocol",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_veritasroute_routing_init",
-      "label": "routing/__init__.py",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "routing/__init__.py",
-      "source_file": "src/veritasroute/routing/__init__.py",
+      "norm_label": "shadow.py",
+      "source_file": "src/veritasroute/eval/shadow.py",
       "source_location": "L1"
     },
     {
@@ -2915,17 +2916,6 @@
       "file_type": "code",
       "norm_label": "router.py",
       "source_file": "src/veritasroute/routing/router.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_unit_test_cag_compiler",
-      "label": "test_cag_compiler.py",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "code",
-      "norm_label": "test_cag_compiler.py",
-      "source_file": "tests/unit/test_cag_compiler.py",
       "source_location": "L1"
     },
     {
@@ -3039,17 +3029,6 @@
       "source_location": "L195"
     },
     {
-      "id": "src_veritasroute_domain_models_rationale_213",
-      "label": "Webhook event signalling a document edit or ACL change.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "webhook event signalling a document edit or acl change.",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L213"
-    },
-    {
       "id": "src_veritasroute_domain_models_rationale_26",
       "label": "Exact provenance of one chunk cited by a cached answer.",
       "_origin": "ast",
@@ -3059,28 +3038,6 @@
       "norm_label": "exact provenance of one chunk cited by a cached answer.",
       "source_file": "src/veritasroute/domain/models.py",
       "source_location": "L26"
-    },
-    {
-      "id": "src_veritasroute_domain_models_rationale_35",
-      "label": "Normalized chunk returned by any RetrieverAdapter.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "normalized chunk returned by any retrieveradapter.",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L35"
-    },
-    {
-      "id": "src_veritasroute_domain_models_rationale_78",
-      "label": "Outcome of an individual validation gate.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "outcome of an individual validation gate.",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L78"
     },
     {
       "id": "src_veritasroute_domain_models_rationale_86",
@@ -3193,70 +3150,37 @@
       "source_location": "L94"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_rationale_1",
-      "label": "Pure, deterministic CAG prefix compiler and retrieval-gap detector.",
+      "id": "src_veritasroute_eval_runner_rationale_1",
+      "label": "CLI benchmark & CI LLMOps safety gate runner.",
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "rationale",
-      "norm_label": "pure, deterministic cag prefix compiler and retrieval-gap detector.",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "norm_label": "cli benchmark & ci llmops safety gate runner.",
+      "source_file": "src/veritasroute/eval/runner.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_routing_cag_compiler_rationale_14",
-      "label": "Structural contract for documents eligible to compile into a CAG prefix pack.",
+      "id": "src_veritasroute_eval_shadow_rationale_1",
+      "label": "Shadow evaluation helpers for replaying multi-turn, drift, and ACL scenarios.",
       "_origin": "ast",
       "community": 0,
       "community_name": "engine.py",
       "file_type": "rationale",
-      "norm_label": "structural contract for documents eligible to compile into a cag prefix pack.",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L14"
-    },
-    {
-      "id": "src_veritasroute_routing_cag_compiler_rationale_25",
-      "label": "Fast deterministic token count approximation (~1.35 tokens/word).",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "fast deterministic token count approximation (~1.35 tokens/word).",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L25"
-    },
-    {
-      "id": "src_veritasroute_routing_cag_compiler_rationale_37",
-      "label": "Compile a byte-deterministic, ACL-uniform CAG prefix block for a bounded\u2026",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "compile a byte-deterministic, acl-uniform cag prefix block for a bounded...",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L37"
-    },
-    {
-      "id": "src_veritasroute_routing_cag_compiler_rationale_93",
-      "label": "Parse ``[NEED_RETRIEVAL: <distilled_query>]`` if the CAG lane detected a\u2026",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "parse ``[need_retrieval: <distilled_query>]`` if the cag lane detected a...",
-      "source_file": "src/veritasroute/routing/cag_compiler.py",
-      "source_location": "L93"
-    },
-    {
-      "id": "src_veritasroute_routing_init_rationale_1",
-      "label": "Routing layer exports.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "routing layer exports.",
-      "source_file": "src/veritasroute/routing/__init__.py",
+      "norm_label": "shadow evaluation helpers for replaying multi-turn, drift, and acl scenarios.",
+      "source_file": "src/veritasroute/eval/shadow.py",
       "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_eval_shadow_rationale_16",
+      "label": "Execute a deterministic benchmark scenario file and return Shadow Mode metrics.\u2026",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "engine.py",
+      "file_type": "rationale",
+      "norm_label": "execute a deterministic benchmark scenario file and return shadow mode metrics....",
+      "source_file": "src/veritasroute/eval/shadow.py",
+      "source_location": "L16"
     },
     {
       "id": "src_veritasroute_routing_referent_gate_rationale_1",
@@ -3312,17 +3236,6 @@
       "norm_label": "select the safest and lowest-latency lane for the current request.",
       "source_file": "src/veritasroute/routing/router.py",
       "source_location": "L12"
-    },
-    {
-      "id": "tests_unit_test_cag_compiler_rationale_1",
-      "label": "Unit tests for the pure Milestone 2 CAG prefix compiler and gap extractor.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "engine.py",
-      "file_type": "rationale",
-      "norm_label": "unit tests for the pure milestone 2 cag prefix compiler and gap extractor.",
-      "source_file": "tests/unit/test_cag_compiler.py",
-      "source_location": "L1"
     },
     {
       "id": "tests_unit_test_referent_and_router_rationale_1",
@@ -3479,39 +3392,6 @@
       "source_location": ""
     },
     {
-      "id": "src_veritasroute_eval_metrics_py_basemodel",
-      "label": "BaseModel",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "basemodel",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_veritasroute_eval_runner",
-      "label": "runner.py",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "runner.py",
-      "source_file": "src/veritasroute/eval/runner.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_eval_shadow",
-      "label": "shadow.py",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "code",
-      "norm_label": "shadow.py",
-      "source_file": "src/veritasroute/eval/shadow.py",
-      "source_location": "L1"
-    },
-    {
       "id": "src_veritasroute_cache_sqlite_store_rationale_13",
       "label": "Local file/in-memory cache store with O(1) reverse doc_id -> entry_id\u2026",
       "_origin": "ast",
@@ -3523,213 +3403,26 @@
       "source_location": "L13"
     },
     {
-      "id": "src_veritasroute_domain_models_rationale_149",
-      "label": "Counterfactual comparison between a naive semantic cache and VeritasRoute.",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "rationale",
-      "norm_label": "counterfactual comparison between a naive semantic cache and veritasroute.",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L149"
-    },
-    {
-      "id": "src_veritasroute_eval_metrics_rationale_9",
-      "label": "Aggregated comparison between a naive semantic cache and VeritasRoute.",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "rationale",
-      "norm_label": "aggregated comparison between a naive semantic cache and veritasroute.",
-      "source_file": "src/veritasroute/eval/metrics.py",
-      "source_location": "L9"
-    },
-    {
-      "id": "src_veritasroute_eval_runner_rationale_1",
-      "label": "CLI benchmark & CI LLMOps safety gate runner.",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "rationale",
-      "norm_label": "cli benchmark & ci llmops safety gate runner.",
-      "source_file": "src/veritasroute/eval/runner.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_eval_shadow_rationale_1",
-      "label": "Shadow evaluation helpers for replaying multi-turn, drift, and ACL scenarios.",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "rationale",
-      "norm_label": "shadow evaluation helpers for replaying multi-turn, drift, and acl scenarios.",
-      "source_file": "src/veritasroute/eval/shadow.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_eval_shadow_rationale_16",
-      "label": "Execute a deterministic benchmark scenario file and return Shadow Mode metrics.\u2026",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "SQLiteCacheStore",
-      "file_type": "rationale",
-      "norm_label": "execute a deterministic benchmark scenario file and return shadow mode metrics....",
-      "source_file": "src/veritasroute/eval/shadow.py",
-      "source_location": "L16"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces",
-      "label": "interfaces.py",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "interfaces.py",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_py_protocol",
-      "label": "Protocol",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "protocol",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator",
-      "label": "invalidator.py",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "code",
-      "norm_label": "invalidator.py",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L1"
-    },
-    {
       "id": "src_veritasroute_cache_redis_store_py_any",
       "label": "Any",
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "code",
       "norm_label": "any",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "src_veritasroute_cache_interfaces_rationale_1",
-      "label": "Protocol definitions for CacheStore and VersionLedger persistence.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "protocol definitions for cachestore and versionledger persistence.",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_interfaces_rationale_9",
-      "label": "Persistence contract for grounded cache entries, reverse doc index, and traces.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "persistence contract for grounded cache entries, reverse doc index, and traces.",
-      "source_file": "src/veritasroute/cache/interfaces.py",
-      "source_location": "L9"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_rationale_1",
-      "label": "Reverse dependency document invalidation handler.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "reverse dependency document invalidation handler.",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_rationale_10",
-      "label": "Summary returned when a source document updates or revokes ACLs.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "summary returned when a source document updates or revokes acls.",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L10"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_rationale_18",
-      "label": "Propagates source-document edits and ACL revocations to dependent cache entries.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "propagates source-document edits and acl revocations to dependent cache entries.",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L18"
-    },
-    {
-      "id": "src_veritasroute_cache_invalidator_rationale_29",
-      "label": "Update live VersionLedger and invalidate only entries citing ``doc_id``.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "update live versionledger and invalidate only entries citing ``doc_id``.",
-      "source_file": "src/veritasroute/cache/invalidator.py",
-      "source_location": "L29"
-    },
-    {
       "id": "src_veritasroute_cache_redis_store_rationale_13",
       "label": "Async Redis-backed grounded cache store for containerized production\u2026",
       "_origin": "ast",
       "community": 12,
-      "community_name": "CacheStore",
+      "community_name": "RedisCacheStore",
       "file_type": "rationale",
       "norm_label": "async redis-backed grounded cache store for containerized production...",
       "source_file": "src/veritasroute/cache/redis_store.py",
       "source_location": "L13"
-    },
-    {
-      "id": "src_veritasroute_domain_models_rationale_117",
-      "label": "Per-request observability trace record.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "per-request observability trace record.",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L117"
-    },
-    {
-      "id": "src_veritasroute_domain_models_rationale_54",
-      "label": "Grounded answer cache entry with provenance and ACL constraints.",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "grounded answer cache entry with provenance and acl constraints.",
-      "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L54"
-    },
-    {
-      "id": "src_veritasroute_engine_rationale_345",
-      "label": "Invalidate all cache entries citing ``doc_id`` in O(1) and mark affected CAG\u2026",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "CacheStore",
-      "file_type": "rationale",
-      "norm_label": "invalidate all cache entries citing ``doc_id`` in o(1) and mark affected cag...",
-      "source_file": "src/veritasroute/engine.py",
-      "source_location": "L345"
     },
     {
       "id": "tests_unit_test_cache_and_invalidation_rationale_16",
@@ -4312,6 +4005,18 @@
       "source_location": "L535"
     },
     {
+      "id": "bug_report_remediation_resolution_summary_verified_2026_11_30",
+      "label": "\ud83c\udfc1 Remediation & Resolution Summary (Verified 2026-11-30)",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "\ud83d\udfe1 MEDIUM Bugs",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "\ud83c\udfc1 remediation & resolution summary (verified 2026-11-30)",
+      "source_file": "BUG_REPORT.md",
+      "source_location": "L573"
+    },
+    {
       "id": "bug_report_verification_checklist",
       "label": "Verification Checklist",
       "_origin": "ast",
@@ -4370,26 +4075,15 @@
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_eval_init",
-      "label": "eval/__init__.py",
+      "id": "src_veritasroute_adapters_local_rag_rationale_28",
+      "label": "Sample enterprise corpus demonstrating multi-doc, drift, and ACL scenarios.",
       "_origin": "ast",
       "community": 20,
       "community_name": "app.py",
-      "file_type": "code",
-      "norm_label": "eval/__init__.py",
-      "source_file": "src/veritasroute/eval/__init__.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_eval_metrics",
-      "label": "metrics.py",
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "app.py",
-      "file_type": "code",
-      "norm_label": "metrics.py",
-      "source_file": "src/veritasroute/eval/metrics.py",
-      "source_location": "L1"
+      "file_type": "rationale",
+      "norm_label": "sample enterprise corpus demonstrating multi-doc, drift, and acl scenarios.",
+      "source_file": "src/veritasroute/adapters/local_rag.py",
+      "source_location": "L28"
     },
     {
       "id": "src_veritasroute_api_app_rationale_1",
@@ -4403,7 +4097,7 @@
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_api_app_rationale_102",
+      "id": "src_veritasroute_api_app_rationale_104",
       "label": "Create configured FastAPI app with injectable dependencies for tests and\u2026",
       "_origin": "ast",
       "community": 20,
@@ -4411,40 +4105,18 @@
       "file_type": "rationale",
       "norm_label": "create configured fastapi app with injectable dependencies for tests and...",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L102"
+      "source_location": "L104"
     },
     {
-      "id": "src_veritasroute_eval_init_rationale_1",
-      "label": "Evaluation and Shadow Mode reporting package.",
+      "id": "src_veritasroute_domain_models_rationale_213",
+      "label": "Webhook event signalling a document edit or ACL change.",
       "_origin": "ast",
       "community": 20,
       "community_name": "app.py",
       "file_type": "rationale",
-      "norm_label": "evaluation and shadow mode reporting package.",
-      "source_file": "src/veritasroute/eval/__init__.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_eval_metrics_rationale_1",
-      "label": "Quantitative safety and efficiency metrics for Shadow Mode and CI gates.",
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "app.py",
-      "file_type": "rationale",
-      "norm_label": "quantitative safety and efficiency metrics for shadow mode and ci gates.",
-      "source_file": "src/veritasroute/eval/metrics.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_eval_metrics_rationale_23",
-      "label": "Compute Naive USR vs. Grounded USR and safe hit rates from shadow logs.",
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "app.py",
-      "file_type": "rationale",
-      "norm_label": "compute naive usr vs. grounded usr and safe hit rates from shadow logs.",
-      "source_file": "src/veritasroute/eval/metrics.py",
-      "source_location": "L23"
+      "norm_label": "webhook event signalling a document edit or acl change.",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L213"
     },
     {
       "id": "src_veritasroute_api_rate_limit",
@@ -4570,7 +4242,7 @@
       "source_location": ""
     },
     {
-      "id": "src_veritasroute_api_app_rationale_36",
+      "id": "src_veritasroute_api_app_rationale_37",
       "label": "Subset of OpenAI `/v1/chat/completions` payload for drop-in compatibility.",
       "_origin": "ast",
       "community": 27,
@@ -4578,10 +4250,10 @@
       "file_type": "rationale",
       "norm_label": "subset of openai `/v1/chat/completions` payload for drop-in compatibility.",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L36"
+      "source_location": "L37"
     },
     {
-      "id": "src_veritasroute_api_app_rationale_48",
+      "id": "src_veritasroute_api_app_rationale_49",
       "label": "Enable or disable the bounded CAG prefix lane for a domain.",
       "_origin": "ast",
       "community": 27,
@@ -4589,7 +4261,7 @@
       "file_type": "rationale",
       "norm_label": "enable or disable the bounded cag prefix lane for a domain.",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L48"
+      "source_location": "L49"
     },
     {
       "id": "src_veritasroute_api_init",
@@ -4746,6 +4418,17 @@
       "source_location": "L70"
     },
     {
+      "id": "src_veritasroute_domain_models_rationale_78",
+      "label": "Outcome of an individual validation gate.",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "UserContext",
+      "file_type": "rationale",
+      "norm_label": "outcome of an individual validation gate.",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L78"
+    },
+    {
       "id": "tests_unit_test_acl_rationale_1",
       "label": "Unit tests for fail-closed ACL evaluation.",
       "_origin": "ast",
@@ -4782,24 +4465,299 @@
       "version": "0.1.0"
     },
     {
-      "id": "ndarray",
-      "label": "ndarray",
+      "id": "parametrize",
+      "label": "parametrize",
       "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community": 32,
+      "community_name": "CacheStatus",
       "file_type": "code",
-      "norm_label": "ndarray",
+      "norm_label": "parametrize",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "parametrize",
-      "label": "parametrize",
+      "id": "src_veritasroute_cache_embedder",
+      "label": "embedder.py",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "embedder.py",
+      "source_file": "src/veritasroute/cache/embedder.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_redis_store",
+      "label": "redis_store.py",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "redis_store.py",
+      "source_file": "src/veritasroute/cache/redis_store.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store",
+      "label": "sqlite_store.py",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "sqlite_store.py",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "strenum",
+      "label": "StrEnum",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "strenum",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "tests_unit_test_cache_and_invalidation",
+      "label": "test_cache_and_invalidation.py",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "code",
+      "norm_label": "test_cache_and_invalidation.py",
+      "source_file": "tests/unit/test_cache_and_invalidation.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_embedder_rationale_1",
+      "label": "Lightweight deterministic text embedder and cosine similarity helpers.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "rationale",
+      "norm_label": "lightweight deterministic text embedder and cosine similarity helpers.",
+      "source_file": "src/veritasroute/cache/embedder.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_embedder_rationale_52",
+      "label": "Compute cosine similarity between two dense float vectors.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "rationale",
+      "norm_label": "compute cosine similarity between two dense float vectors.",
+      "source_file": "src/veritasroute/cache/embedder.py",
+      "source_location": "L52"
+    },
+    {
+      "id": "src_veritasroute_cache_redis_store_rationale_1",
+      "label": "Production Redis/Valkey CacheStore with O(1) reverse doc_id invalidation sets.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "rationale",
+      "norm_label": "production redis/valkey cachestore with o(1) reverse doc_id invalidation sets.",
+      "source_file": "src/veritasroute/cache/redis_store.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_sqlite_store_rationale_1",
+      "label": "SQLite (WAL) + NumPy implementation of CacheStore for zero-infra dev and CI.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "rationale",
+      "norm_label": "sqlite (wal) + numpy implementation of cachestore for zero-infra dev and ci.",
+      "source_file": "src/veritasroute/cache/sqlite_store.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_domain_models_rationale_10",
+      "label": "Lifecycle state of a grounded cache entry.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "rationale",
+      "norm_label": "lifecycle state of a grounded cache entry.",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L10"
+    },
+    {
+      "id": "tests_unit_test_cache_and_invalidation_rationale_1",
+      "label": "Unit tests for SQLiteCacheStore, RedisCacheStore, and O(1) reverse invalidation.",
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "CacheStatus",
+      "file_type": "rationale",
+      "norm_label": "unit tests for sqlitecachestore, rediscachestore, and o(1) reverse invalidation.",
+      "source_file": "tests/unit/test_cache_and_invalidation.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_eval_init",
+      "label": "eval/__init__.py",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "code",
+      "norm_label": "eval/__init__.py",
+      "source_file": "src/veritasroute/eval/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics",
+      "label": "metrics.py",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "code",
+      "norm_label": "metrics.py",
+      "source_file": "src/veritasroute/eval/metrics.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics_py_basemodel",
+      "label": "BaseModel",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "code",
+      "norm_label": "basemodel",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_veritasroute_eval_init_rationale_1",
+      "label": "Evaluation and Shadow Mode reporting package.",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "rationale",
+      "norm_label": "evaluation and shadow mode reporting package.",
+      "source_file": "src/veritasroute/eval/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics_rationale_1",
+      "label": "Quantitative safety and efficiency metrics for Shadow Mode and CI gates.",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "rationale",
+      "norm_label": "quantitative safety and efficiency metrics for shadow mode and ci gates.",
+      "source_file": "src/veritasroute/eval/metrics.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics_rationale_23",
+      "label": "Compute Naive USR vs. Grounded USR and safe hit rates from shadow logs.",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "rationale",
+      "norm_label": "compute naive usr vs. grounded usr and safe hit rates from shadow logs.",
+      "source_file": "src/veritasroute/eval/metrics.py",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_veritasroute_eval_metrics_rationale_9",
+      "label": "Aggregated comparison between a naive semantic cache and VeritasRoute.",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "summarize_shadow_report",
+      "file_type": "rationale",
+      "norm_label": "aggregated comparison between a naive semantic cache and veritasroute.",
+      "source_file": "src/veritasroute/eval/metrics.py",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_veritasroute_domain_models_rationale_149",
+      "label": "Counterfactual comparison between a naive semantic cache and VeritasRoute.",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "ShadowComparison",
+      "file_type": "rationale",
+      "norm_label": "counterfactual comparison between a naive semantic cache and veritasroute.",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L149"
+    },
+    {
+      "id": "src_veritasroute_domain_models_rationale_117",
+      "label": "Per-request observability trace record.",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "TraceSpan",
+      "file_type": "rationale",
+      "norm_label": "per-request observability trace record.",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L117"
+    },
+    {
+      "id": "src_veritasroute_cache_invalidator_rationale_10",
+      "label": "Summary returned when a source document updates or revokes ACLs.",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "InvalidationResult",
+      "file_type": "rationale",
+      "norm_label": "summary returned when a source document updates or revokes acls.",
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L10"
+    },
+    {
+      "id": "src_veritasroute_cache_invalidator_rationale_29",
+      "label": "Update live VersionLedger and invalidate only entries citing ``doc_id``.",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "InvalidationResult",
+      "file_type": "rationale",
+      "norm_label": "update live versionledger and invalidate only entries citing ``doc_id``.",
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L29"
+    },
+    {
+      "id": "src_veritasroute_engine_rationale_345",
+      "label": "Invalidate all cache entries citing ``doc_id`` in O(1) and mark affected CAG\u2026",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "InvalidationResult",
+      "file_type": "rationale",
+      "norm_label": "invalidate all cache entries citing ``doc_id`` in o(1) and mark affected cag...",
+      "source_file": "src/veritasroute/engine.py",
+      "source_location": "L345"
+    },
+    {
+      "id": "src_veritasroute_domain_models_rationale_54",
+      "label": "Grounded answer cache entry with provenance and ACL constraints.",
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "CacheEntry",
+      "file_type": "rationale",
+      "norm_label": "grounded answer cache entry with provenance and acl constraints.",
+      "source_file": "src/veritasroute/domain/models.py",
+      "source_location": "L54"
+    },
+    {
+      "id": "asyncclient",
+      "label": "AsyncClient",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
-      "norm_label": "parametrize",
+      "norm_label": "asyncclient",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "ndarray",
+      "label": "ndarray",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "ndarray",
       "source_file": "",
       "source_location": ""
     },
@@ -4808,7 +4766,7 @@
       "label": "adapters/__init__.py",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "adapters/__init__.py",
       "source_file": "src/veritasroute/adapters/__init__.py",
@@ -4819,7 +4777,7 @@
       "label": "local_rag.py",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "local_rag.py",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -4830,7 +4788,7 @@
       "label": "BaseModel",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "basemodel",
       "source_file": "",
@@ -4841,76 +4799,54 @@
       "label": "qdrant_rag.py",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
       "norm_label": "qdrant_rag.py",
       "source_file": "src/veritasroute/adapters/qdrant_rag.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_cache_embedder",
-      "label": "embedder.py",
+      "id": "src_veritasroute_adapters_qdrant_rag_py_any",
+      "label": "Any",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
-      "norm_label": "embedder.py",
-      "source_file": "src/veritasroute/cache/embedder.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_init",
-      "label": "cache/__init__.py",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "code",
-      "norm_label": "cache/__init__.py",
-      "source_file": "src/veritasroute/cache/__init__.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_redis_store",
-      "label": "redis_store.py",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "code",
-      "norm_label": "redis_store.py",
-      "source_file": "src/veritasroute/cache/redis_store.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_sqlite_store",
-      "label": "sqlite_store.py",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "code",
-      "norm_label": "sqlite_store.py",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "strenum",
-      "label": "StrEnum",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "code",
-      "norm_label": "strenum",
+      "norm_label": "any",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "tests_unit_test_cache_and_invalidation",
-      "label": "test_cache_and_invalidation.py",
+      "id": "src_veritasroute_adapters_retriever_base",
+      "label": "retriever_base.py",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "code",
-      "norm_label": "test_cache_and_invalidation.py",
-      "source_file": "tests/unit/test_cache_and_invalidation.py",
+      "norm_label": "retriever_base.py",
+      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_adapters_retriever_base_py_protocol",
+      "label": "Protocol",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "protocol",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "tests_unit_test_qdrant_adapter",
+      "label": "test_qdrant_adapter.py",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "code",
+      "norm_label": "test_qdrant_adapter.py",
+      "source_file": "tests/unit/test_qdrant_adapter.py",
       "source_location": "L1"
     },
     {
@@ -4918,7 +4854,7 @@
       "label": "Adapters package exports.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "adapters package exports.",
       "source_file": "src/veritasroute/adapters/__init__.py",
@@ -4929,7 +4865,7 @@
       "label": "Built-in hybrid BM25 + dense reference RAG retriever for zero-infra demos &\u2026",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "built-in hybrid bm25 + dense reference rag retriever for zero-infra demos &...",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -4940,29 +4876,18 @@
       "label": "Insert or update a document, recomputing its chunk vector.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "insert or update a document, recomputing its chunk vector.",
       "source_file": "src/veritasroute/adapters/local_rag.py",
       "source_location": "L108"
     },
     {
-      "id": "src_veritasroute_adapters_local_rag_rationale_114",
-      "label": "Return all documents currently indexed.",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "rationale",
-      "norm_label": "return all documents currently indexed.",
-      "source_file": "src/veritasroute/adapters/local_rag.py",
-      "source_location": "L114"
-    },
-    {
       "id": "src_veritasroute_adapters_local_rag_rationale_118",
       "label": "Fetch a document by ID if present.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "fetch a document by id if present.",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -4973,7 +4898,7 @@
       "label": "Update document text/version/ACLs and return updated record.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "update document text/version/acls and return updated record.",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -4984,7 +4909,7 @@
       "label": "Pre-filter documents by caller ACLs, then rank via BM25 + dense similarity.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "pre-filter documents by caller acls, then rank via bm25 + dense similarity.",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -4995,7 +4920,7 @@
       "label": "Mutable source document in the local reference corpus.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "mutable source document in the local reference corpus.",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -5006,29 +4931,18 @@
       "label": "Return current version hashes for requested document IDs.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "return current version hashes for requested document ids.",
       "source_file": "src/veritasroute/adapters/local_rag.py",
       "source_location": "L192"
     },
     {
-      "id": "src_veritasroute_adapters_local_rag_rationale_28",
-      "label": "Sample enterprise corpus demonstrating multi-doc, drift, and ACL scenarios.",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "rationale",
-      "norm_label": "sample enterprise corpus demonstrating multi-doc, drift, and acl scenarios.",
-      "source_file": "src/veritasroute/adapters/local_rag.py",
-      "source_location": "L28"
-    },
-    {
       "id": "src_veritasroute_adapters_local_rag_rationale_90",
       "label": "In-process hybrid BM25 + cosine retriever with strict fail-closed ACL pre-\u2026",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "in-process hybrid bm25 + cosine retriever with strict fail-closed acl pre-...",
       "source_file": "src/veritasroute/adapters/local_rag.py",
@@ -5039,40 +4953,73 @@
       "label": "Production Qdrant REST RetrieverAdapter with fail-closed ACL pre-filtering.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "production qdrant rest retrieveradapter with fail-closed acl pre-filtering.",
       "source_file": "src/veritasroute/adapters/qdrant_rag.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_cache_embedder_rationale_1",
-      "label": "Lightweight deterministic text embedder and cosine similarity helpers.",
+      "id": "src_veritasroute_adapters_qdrant_rag_rationale_107",
+      "label": "Fetch live ``version_hash`` values for ``doc_ids`` via Qdrant scroll.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
-      "norm_label": "lightweight deterministic text embedder and cosine similarity helpers.",
-      "source_file": "src/veritasroute/cache/embedder.py",
+      "norm_label": "fetch live ``version_hash`` values for ``doc_ids`` via qdrant scroll.",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L107"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_rationale_13",
+      "label": "Async Qdrant REST adapter implementing RetrieverAdapter using httpx. Enforces\u2026",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "rationale",
+      "norm_label": "async qdrant rest adapter implementing retrieveradapter using httpx. enforces...",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_veritasroute_adapters_qdrant_rag_rationale_58",
+      "label": "Query Qdrant with mandatory tenant + ACL payload pre-filtering.",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "rationale",
+      "norm_label": "query qdrant with mandatory tenant + acl payload pre-filtering.",
+      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
+      "source_location": "L58"
+    },
+    {
+      "id": "src_veritasroute_adapters_retriever_base_rationale_1",
+      "label": "Protocol for pluggable RAG retrievers.",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "RetrievedChunk",
+      "file_type": "rationale",
+      "norm_label": "protocol for pluggable rag retrievers.",
+      "source_file": "src/veritasroute/adapters/retriever_base.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_cache_embedder_rationale_52",
-      "label": "Compute cosine similarity between two dense float vectors.",
+      "id": "src_veritasroute_adapters_retriever_base_rationale_9",
+      "label": "Contract any external or built-in RAG retriever must satisfy.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
-      "norm_label": "compute cosine similarity between two dense float vectors.",
-      "source_file": "src/veritasroute/cache/embedder.py",
-      "source_location": "L52"
+      "norm_label": "contract any external or built-in rag retriever must satisfy.",
+      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "source_location": "L9"
     },
     {
       "id": "src_veritasroute_cache_embedder_rationale_64",
       "label": "Zero-dependency deterministic dense embedder using word + char-trigram hashing.\u2026",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "zero-dependency deterministic dense embedder using word + char-trigram hashing....",
       "source_file": "src/veritasroute/cache/embedder.py",
@@ -5083,54 +5030,32 @@
       "label": "Embed text into an L2-normalized dense vector of size ``self.dim``.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
       "norm_label": "embed text into an l2-normalized dense vector of size ``self.dim``.",
       "source_file": "src/veritasroute/cache/embedder.py",
       "source_location": "L74"
     },
     {
-      "id": "src_veritasroute_cache_redis_store_rationale_1",
-      "label": "Production Redis/Valkey CacheStore with O(1) reverse doc_id invalidation sets.",
+      "id": "src_veritasroute_domain_models_rationale_35",
+      "label": "Normalized chunk returned by any RetrieverAdapter.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
-      "norm_label": "production redis/valkey cachestore with o(1) reverse doc_id invalidation sets.",
-      "source_file": "src/veritasroute/cache/redis_store.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_cache_sqlite_store_rationale_1",
-      "label": "SQLite (WAL) + NumPy implementation of CacheStore for zero-infra dev and CI.",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "rationale",
-      "norm_label": "sqlite (wal) + numpy implementation of cachestore for zero-infra dev and ci.",
-      "source_file": "src/veritasroute/cache/sqlite_store.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_veritasroute_domain_models_rationale_10",
-      "label": "Lifecycle state of a grounded cache entry.",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "LocalHybridRetriever",
-      "file_type": "rationale",
-      "norm_label": "lifecycle state of a grounded cache entry.",
+      "norm_label": "normalized chunk returned by any retrieveradapter.",
       "source_file": "src/veritasroute/domain/models.py",
-      "source_location": "L10"
+      "source_location": "L35"
     },
     {
-      "id": "tests_unit_test_cache_and_invalidation_rationale_1",
-      "label": "Unit tests for SQLiteCacheStore, RedisCacheStore, and O(1) reverse invalidation.",
+      "id": "tests_unit_test_qdrant_adapter_rationale_1",
+      "label": "Unit tests for QdrantRetrieverAdapter using httpx.MockTransport.",
       "_origin": "ast",
       "community": 5,
-      "community_name": "LocalHybridRetriever",
+      "community_name": "RetrievedChunk",
       "file_type": "rationale",
-      "norm_label": "unit tests for sqlitecachestore, rediscachestore, and o(1) reverse invalidation.",
-      "source_file": "tests/unit/test_cache_and_invalidation.py",
+      "norm_label": "unit tests for qdrantretrieveradapter using httpx.mocktransport.",
+      "source_file": "tests/unit/test_qdrant_adapter.py",
       "source_location": "L1"
     },
     {
@@ -5178,6 +5103,17 @@
       "source_location": "L1"
     },
     {
+      "id": "src_veritasroute_adapters_local_rag_rationale_114",
+      "label": "Return all documents currently indexed.",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Settings",
+      "file_type": "rationale",
+      "norm_label": "return all documents currently indexed.",
+      "source_file": "src/veritasroute/adapters/local_rag.py",
+      "source_location": "L114"
+    },
+    {
       "id": "src_veritasroute_config_rationale_1",
       "label": "Application configuration for VeritasRoute (12-factor environment settings).",
       "_origin": "ast",
@@ -5222,124 +5158,212 @@
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base",
-      "label": "retriever_base.py",
+      "id": "src_veritasroute_cache_init",
+      "label": "cache/__init__.py",
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
+      "community_name": "CacheStore",
       "file_type": "code",
-      "norm_label": "retriever_base.py",
-      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "norm_label": "cache/__init__.py",
+      "source_file": "src/veritasroute/cache/__init__.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base_py_protocol",
+      "id": "src_veritasroute_cache_interfaces",
+      "label": "interfaces.py",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": "interfaces.py",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_py_protocol",
       "label": "Protocol",
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
+      "community_name": "CacheStore",
       "file_type": "code",
       "norm_label": "protocol",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base_rationale_1",
-      "label": "Protocol for pluggable RAG retrievers.",
+      "id": "src_veritasroute_cache_invalidator",
+      "label": "invalidator.py",
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
-      "file_type": "rationale",
-      "norm_label": "protocol for pluggable rag retrievers.",
-      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "community_name": "CacheStore",
+      "file_type": "code",
+      "norm_label": "invalidator.py",
+      "source_file": "src/veritasroute/cache/invalidator.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_adapters_retriever_base_rationale_9",
-      "label": "Contract any external or built-in RAG retriever must satisfy.",
+      "id": "src_veritasroute_cache_interfaces_rationale_1",
+      "label": "Protocol definitions for CacheStore and VersionLedger persistence.",
       "_origin": "ast",
       "community": 7,
-      "community_name": "RetrieverAdapter",
+      "community_name": "CacheStore",
       "file_type": "rationale",
-      "norm_label": "contract any external or built-in rag retriever must satisfy.",
-      "source_file": "src/veritasroute/adapters/retriever_base.py",
+      "norm_label": "protocol definitions for cachestore and versionledger persistence.",
+      "source_file": "src/veritasroute/cache/interfaces.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_cache_interfaces_rationale_9",
+      "label": "Persistence contract for grounded cache entries, reverse doc index, and traces.",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "rationale",
+      "norm_label": "persistence contract for grounded cache entries, reverse doc index, and traces.",
+      "source_file": "src/veritasroute/cache/interfaces.py",
       "source_location": "L9"
     },
     {
-      "id": "asyncclient",
-      "label": "AsyncClient",
+      "id": "src_veritasroute_cache_invalidator_rationale_1",
+      "label": "Reverse dependency document invalidation handler.",
       "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
-      "file_type": "code",
-      "norm_label": "asyncclient",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_veritasroute_adapters_qdrant_rag_py_any",
-      "label": "Any",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
-      "file_type": "code",
-      "norm_label": "any",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "tests_unit_test_qdrant_adapter",
-      "label": "test_qdrant_adapter.py",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
-      "file_type": "code",
-      "norm_label": "test_qdrant_adapter.py",
-      "source_file": "tests/unit/test_qdrant_adapter.py",
+      "community": 7,
+      "community_name": "CacheStore",
+      "file_type": "rationale",
+      "norm_label": "reverse dependency document invalidation handler.",
+      "source_file": "src/veritasroute/cache/invalidator.py",
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_rationale_107",
-      "label": "Fetch live ``version_hash`` values for ``doc_ids`` via Qdrant scroll.",
+      "id": "src_veritasroute_cache_invalidator_rationale_18",
+      "label": "Propagates source-document edits and ACL revocations to dependent cache entries.",
       "_origin": "ast",
-      "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community": 7,
+      "community_name": "CacheStore",
       "file_type": "rationale",
-      "norm_label": "fetch live ``version_hash`` values for ``doc_ids`` via qdrant scroll.",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L107"
+      "norm_label": "propagates source-document edits and acl revocations to dependent cache entries.",
+      "source_file": "src/veritasroute/cache/invalidator.py",
+      "source_location": "L18"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_rationale_13",
-      "label": "Async Qdrant REST adapter implementing RetrieverAdapter using httpx. Enforces\u2026",
+      "id": "src_veritasroute_routing_cag_compiler",
+      "label": "cag_compiler.py",
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
-      "file_type": "rationale",
-      "norm_label": "async qdrant rest adapter implementing retrieveradapter using httpx. enforces...",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L13"
+      "community_name": "compile_cag_pack",
+      "file_type": "code",
+      "norm_label": "cag_compiler.py",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_adapters_qdrant_rag_rationale_58",
-      "label": "Query Qdrant with mandatory tenant + ACL payload pre-filtering.",
+      "id": "src_veritasroute_routing_cag_compiler_py_protocol",
+      "label": "Protocol",
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
-      "file_type": "rationale",
-      "norm_label": "query qdrant with mandatory tenant + acl payload pre-filtering.",
-      "source_file": "src/veritasroute/adapters/qdrant_rag.py",
-      "source_location": "L58"
+      "community_name": "compile_cag_pack",
+      "file_type": "code",
+      "norm_label": "protocol",
+      "source_file": "",
+      "source_location": ""
     },
     {
-      "id": "tests_unit_test_qdrant_adapter_rationale_1",
-      "label": "Unit tests for QdrantRetrieverAdapter using httpx.MockTransport.",
+      "id": "src_veritasroute_routing_init",
+      "label": "routing/__init__.py",
       "_origin": "ast",
       "community": 8,
-      "community_name": "QdrantRetrieverAdapter",
+      "community_name": "compile_cag_pack",
+      "file_type": "code",
+      "norm_label": "routing/__init__.py",
+      "source_file": "src/veritasroute/routing/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_unit_test_cag_compiler",
+      "label": "test_cag_compiler.py",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "code",
+      "norm_label": "test_cag_compiler.py",
+      "source_file": "tests/unit/test_cag_compiler.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_routing_cag_compiler_rationale_1",
+      "label": "Pure, deterministic CAG prefix compiler and retrieval-gap detector.",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
       "file_type": "rationale",
-      "norm_label": "unit tests for qdrantretrieveradapter using httpx.mocktransport.",
-      "source_file": "tests/unit/test_qdrant_adapter.py",
+      "norm_label": "pure, deterministic cag prefix compiler and retrieval-gap detector.",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_veritasroute_routing_cag_compiler_rationale_14",
+      "label": "Structural contract for documents eligible to compile into a CAG prefix pack.",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "rationale",
+      "norm_label": "structural contract for documents eligible to compile into a cag prefix pack.",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L14"
+    },
+    {
+      "id": "src_veritasroute_routing_cag_compiler_rationale_25",
+      "label": "Fast deterministic token count approximation (~1.35 tokens/word).",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "rationale",
+      "norm_label": "fast deterministic token count approximation (~1.35 tokens/word).",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L25"
+    },
+    {
+      "id": "src_veritasroute_routing_cag_compiler_rationale_37",
+      "label": "Compile a byte-deterministic, ACL-uniform CAG prefix block for a bounded\u2026",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "rationale",
+      "norm_label": "compile a byte-deterministic, acl-uniform cag prefix block for a bounded...",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L37"
+    },
+    {
+      "id": "src_veritasroute_routing_cag_compiler_rationale_93",
+      "label": "Parse ``[NEED_RETRIEVAL: <distilled_query>]`` if the CAG lane detected a\u2026",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "rationale",
+      "norm_label": "parse ``[need_retrieval: <distilled_query>]`` if the cag lane detected a...",
+      "source_file": "src/veritasroute/routing/cag_compiler.py",
+      "source_location": "L93"
+    },
+    {
+      "id": "src_veritasroute_routing_init_rationale_1",
+      "label": "Routing layer exports.",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "rationale",
+      "norm_label": "routing layer exports.",
+      "source_file": "src/veritasroute/routing/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_unit_test_cag_compiler_rationale_1",
+      "label": "Unit tests for the pure Milestone 2 CAG prefix compiler and gap extractor.",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "compile_cag_pack",
+      "file_type": "rationale",
+      "norm_label": "unit tests for the pure milestone 2 cag prefix compiler and gap extractor.",
+      "source_file": "tests/unit/test_cag_compiler.py",
       "source_location": "L1"
     },
     {
@@ -5409,7 +5433,7 @@
       "source_location": "L1"
     },
     {
-      "id": "src_veritasroute_adapters_openai_compat_rationale_111",
+      "id": "src_veritasroute_adapters_openai_compat_rationale_114",
       "label": "OpenAI-compatible client supporting Gemini, Groq, OpenRouter, Ollama, and vLLM.",
       "_origin": "ast",
       "community": 9,
@@ -5417,10 +5441,10 @@
       "file_type": "rationale",
       "norm_label": "openai-compatible client supporting gemini, groq, openrouter, ollama, and vllm.",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L111"
+      "source_location": "L114"
     },
     {
-      "id": "src_veritasroute_adapters_openai_compat_rationale_47",
+      "id": "src_veritasroute_adapters_openai_compat_rationale_50",
       "label": "Offline grounded mock LLM that synthesizes answers directly from retrieved\u2026",
       "_origin": "ast",
       "community": 9,
@@ -5428,7 +5452,7 @@
       "file_type": "rationale",
       "norm_label": "offline grounded mock llm that synthesizes answers directly from retrieved...",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L47"
+      "source_location": "L50"
     },
     {
       "id": "_github_workflows_ci_docker_build_check",
@@ -6386,7 +6410,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L102",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -6398,7 +6422,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L76",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -6410,7 +6434,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L158",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -6494,7 +6518,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L74",
+      "source_location": "L75",
       "weight": 1.0
     },
     {
@@ -6506,7 +6530,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L84",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -6518,7 +6542,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -6530,7 +6554,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -6542,7 +6566,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -6554,7 +6578,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -6566,7 +6590,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L103",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -6578,7 +6602,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L106",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -6590,7 +6614,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L107",
+      "source_location": "L109",
       "weight": 1.0
     },
     {
@@ -6602,7 +6626,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L108",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -6614,7 +6638,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L110",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -6626,7 +6650,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L117",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -6638,7 +6662,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L126",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -6650,7 +6674,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L208",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -6662,7 +6686,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L291",
+      "source_location": "L321",
       "weight": 1.0
     },
     {
@@ -6674,7 +6698,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L301",
+      "source_location": "L331",
       "weight": 1.0
     },
     {
@@ -7634,7 +7658,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L139",
+      "source_location": "L142",
       "weight": 1.0
     },
     {
@@ -7646,7 +7670,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L19",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -7658,7 +7682,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -7670,7 +7694,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L39",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -7682,7 +7706,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L29",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -7694,7 +7718,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L109",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_integration_test_api_e2e_test_upstream_llm_error_translation_returns_503",
+      "target": "src_veritasroute_api_app_create_app",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L197",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_integration_test_api_e2e_test_upstream_llm_error_translation_returns_503",
+      "target": "testclient",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L198",
       "weight": 1.0
     },
     {
@@ -8570,7 +8618,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -8654,7 +8702,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -8666,7 +8714,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -8678,7 +8726,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -8690,7 +8738,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -8702,7 +8750,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -8714,7 +8762,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -8726,7 +8774,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -8738,7 +8786,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -8750,7 +8798,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -8762,7 +8810,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -8774,7 +8822,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -8786,7 +8834,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -8798,7 +8846,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -8810,7 +8858,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -8822,7 +8870,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -8834,7 +8882,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -8846,7 +8894,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -8858,7 +8906,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -8870,7 +8918,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -9878,7 +9926,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -9902,7 +9950,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -9914,7 +9962,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -9926,7 +9974,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -9938,7 +9986,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -9950,7 +9998,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -9962,7 +10010,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -9974,7 +10022,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -9986,7 +10034,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -9998,7 +10046,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -10010,7 +10058,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -10022,7 +10070,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -10034,7 +10082,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -10046,7 +10094,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -10058,7 +10106,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -10279,30 +10327,6 @@
     },
     {
       "source": "tests_integration_test_api_e2e",
-      "target": "src_veritasroute_adapters_local_rag",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L5",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_integration_test_api_e2e",
-      "target": "src_veritasroute_adapters_openai_compat",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L6",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_integration_test_api_e2e",
       "target": "src_veritasroute_api_app",
       "relation": "imports_from",
       "_origin": "ast",
@@ -10310,7 +10334,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -10322,12 +10346,36 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
       "source": "tests_integration_test_api_e2e",
       "target": "src_veritasroute_config",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_integration_test_api_e2e",
+      "target": "src_veritasroute_adapters_local_rag",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_integration_test_api_e2e",
+      "target": "src_veritasroute_adapters_openai_compat",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11553,6 +11601,17 @@
       "weight": 1.0
     },
     {
+      "source": "bug_report_veritasroute_comprehensive_bug_report",
+      "target": "bug_report_remediation_resolution_summary_verified_2026_11_30",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "BUG_REPORT.md",
+      "source_location": "L573",
+      "weight": 1.0
+    },
+    {
       "source": "graphify_out_memory_query_20261129_163844_d92e9e47_what_do_we_have_to_implement_next_in_this_project",
       "target": "graphify_out_memory_query_20261129_163844_d92e9e47_what_do_we_have_to_implement_next_in_this_project_q_what_do_we_have_to_implement_next_in_this_project",
       "relation": "contains",
@@ -11769,7 +11828,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L110",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -11780,7 +11839,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L46",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -11813,7 +11872,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -11824,7 +11883,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -11835,7 +11894,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -11846,7 +11905,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0
     },
     {
@@ -11857,7 +11916,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 1.0
     },
     {
@@ -11868,7 +11927,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L96",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -12429,18 +12488,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L108",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_integration_test_api_e2e",
-      "target": "tests_integration_test_api_e2e_test_client",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L12",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -12451,7 +12499,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L138",
+      "source_location": "L141",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_integration_test_api_e2e",
+      "target": "tests_integration_test_api_e2e_test_client",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_integration_test_api_e2e",
+      "target": "tests_integration_test_api_e2e_test_upstream_llm_error_translation_returns_503",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
@@ -12462,7 +12532,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -12473,7 +12543,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L38",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -12649,7 +12719,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/unit/test_gemini_config.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -12858,7 +12928,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -12869,7 +12939,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -13232,7 +13302,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L53",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -13243,7 +13313,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L57",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -13254,7 +13324,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L60",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -13265,7 +13335,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L113",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -13276,7 +13346,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L127",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -14435,25 +14505,25 @@
       "weight": 1.0
     },
     {
-      "source": "src_veritasroute_adapters_openai_compat_rationale_111",
+      "source": "src_veritasroute_adapters_openai_compat_rationale_114",
       "target": "src_veritasroute_adapters_openai_compat_openaicompatbackend",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L111",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
-      "source": "src_veritasroute_adapters_openai_compat_rationale_47",
+      "source": "src_veritasroute_adapters_openai_compat_rationale_50",
       "target": "src_veritasroute_adapters_openai_compat_deterministicmockllm",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L47",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -14534,36 +14604,36 @@
       "weight": 1.0
     },
     {
-      "source": "src_veritasroute_api_app_rationale_102",
+      "source": "src_veritasroute_api_app_rationale_104",
       "target": "src_veritasroute_api_app_create_app",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L102",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
-      "source": "src_veritasroute_api_app_rationale_36",
+      "source": "src_veritasroute_api_app_rationale_37",
       "target": "src_veritasroute_api_app_openaichatrequest",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
-      "source": "src_veritasroute_api_app_rationale_48",
+      "source": "src_veritasroute_api_app_rationale_49",
       "target": "src_veritasroute_api_app_cagdomaintoggle",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -15807,7 +15877,7 @@
       "confidence_score": 0.85,
       "context": "getattr",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L109",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -15915,7 +15985,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 0.8
     },
     {
@@ -15927,7 +15997,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 0.8
     },
     {
@@ -15939,31 +16009,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L54",
-      "weight": 0.8
-    },
-    {
-      "source": "src_veritasroute_api_app_create_app",
-      "target": "src_veritasroute_adapters_llm_base_inferencebackend",
-      "relation": "uses",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "context": "parameter_type",
-      "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L100",
-      "weight": 0.8
-    },
-    {
-      "source": "src_veritasroute_api_app_create_app",
-      "target": "src_veritasroute_config_settings",
-      "relation": "uses",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "context": "parameter_type",
-      "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L97",
+      "source_location": "L55",
       "weight": 0.8
     },
     {
@@ -15975,12 +16021,36 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L98",
+      "source_location": "L100",
       "weight": 0.8
     },
     {
       "source": "src_veritasroute_api_app_create_app",
       "target": "src_veritasroute_adapters_retriever_base_retrieveradapter",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "parameter_type",
+      "source_file": "src/veritasroute/api/app.py",
+      "source_location": "L101",
+      "weight": 0.8
+    },
+    {
+      "source": "src_veritasroute_api_app_create_app",
+      "target": "src_veritasroute_adapters_llm_base_inferencebackend",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "parameter_type",
+      "source_file": "src/veritasroute/api/app.py",
+      "source_location": "L102",
+      "weight": 0.8
+    },
+    {
+      "source": "src_veritasroute_api_app_create_app",
+      "target": "src_veritasroute_config_settings",
       "relation": "uses",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -16071,7 +16141,7 @@
       "confidence_score": 0.95,
       "context": "return_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L70",
+      "source_location": "L71",
       "weight": 0.8
     },
     {
@@ -16083,7 +16153,7 @@
       "confidence_score": 0.95,
       "context": "return_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 0.8
     },
     {
@@ -16095,7 +16165,7 @@
       "confidence_score": 0.95,
       "context": "return_type",
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 0.8
     },
     {
@@ -16172,7 +16242,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L65",
+      "source_location": "L68",
       "weight": 0.8
     },
     {
@@ -16183,7 +16253,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/adapters/openai_compat.py",
-      "source_location": "L132",
+      "source_location": "L137",
       "weight": 0.8
     },
     {
@@ -16249,7 +16319,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L121",
+      "source_location": "L123",
       "weight": 0.8
     },
     {
@@ -16260,7 +16330,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L182",
+      "source_location": "L184",
       "weight": 0.8
     },
     {
@@ -16271,7 +16341,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L195",
+      "source_location": "L197",
       "weight": 0.8
     },
     {
@@ -16282,7 +16352,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L260",
+      "source_location": "L290",
       "weight": 0.8
     },
     {
@@ -16293,7 +16363,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "src/veritasroute/api/app.py",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 0.8
     },
     {
@@ -16711,7 +16781,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L13",
+      "source_location": "L16",
       "weight": 0.8
     },
     {
@@ -16722,7 +16792,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L21",
+      "source_location": "L24",
       "weight": 0.8
     },
     {
@@ -16733,7 +16803,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L22",
+      "source_location": "L25",
       "weight": 0.8
     },
     {
@@ -16744,7 +16814,18 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "tests/integration/test_api_e2e.py",
-      "source_location": "L23",
+      "source_location": "L26",
+      "weight": 0.8
+    },
+    {
+      "source": "tests_integration_test_api_e2e_test_upstream_llm_error_translation_returns_503",
+      "target": "src_veritasroute_adapters_llm_base_generationresult",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "tests/integration/test_api_e2e.py",
+      "source_location": "L192",
       "weight": 0.8
     },
     {
@@ -17096,7 +17177,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "tests/unit/test_gemini_config.py",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 0.8
     },
     {
@@ -17795,5 +17876,5 @@
       "source_file": "docs/ARCHITECTURE.md"
     }
   ],
-  "built_at_commit": "1c5da31acb2a35a1431591d3b321487b125cc468"
+  "built_at_commit": "94042a68f1690c4186fc31d0a3294a612ec05ef6"
 }

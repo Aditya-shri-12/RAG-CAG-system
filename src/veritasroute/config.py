@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     llm_api_key: str = ""
     gemini_api_key: str = ""
-    llm_model: str = "gemini-3.8-flash"
+    llm_model: str = "gemini-flash-lite-latest"
     llm_timeout_seconds: float = 30.0
 
     gate_query_sim_threshold: float = 0.82

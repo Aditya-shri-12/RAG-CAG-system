@@ -149,6 +149,16 @@
           </div>
         </div>
 
+        <div class="card" id="errorAlert" style="display:none; background:#2a1215; border:1px solid #ef4444; border-radius:10px; padding:14px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="color:#f87171; display:block; margin-bottom:4px;">Query Failed / Upstream Error</strong>
+              <div id="errorAlertMsg" style="color:#fca5a5; font-size:0.86rem; word-break:break-word;"></div>
+            </div>
+            <button style="padding:4px 8px; font-size:0.75rem; background:#374151;" onclick="document.getElementById('errorAlert').style.display='none'">Dismiss</button>
+          </div>
+        </div>
+
         <div class="card" id="resultCard" style="display:none;">
           <h2>
             <span>2. Live Decision &amp; Naive vs. Grounded Diff</span>
@@ -271,8 +281,20 @@ async function refreshReport() {
 }
 
 async function sendQuery() {
+  const queryBtn = document.querySelector('button.primary');
+  const errorAlert = document.getElementById('errorAlert');
+  const errorMsg = document.getElementById('errorAlertMsg');
+  if (errorAlert) errorAlert.style.display = 'none';
+
   try {
     const query = document.getElementById('queryInput').value.trim();
+    if (!query) return;
+
+    if (queryBtn) {
+      queryBtn.disabled = true;
+      queryBtn.textContent = 'Running...';
+    }
+
     const histText = document.getElementById('historyInput').value.trim();
     const domain = document.getElementById('domainInput').value;
     const enable_cag = document.getElementById('cagToggle').checked;
@@ -282,36 +304,77 @@ async function sendQuery() {
     const r = await fetch('/v1/query', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query, domain, history, acl_tokens: acls, user_id: 'demo-' + (acls[0] || 'anon'), compare_naive: true, enable_cag })
+      body: JSON.stringify({
+        query,
+        domain,
+        history,
+        acl_tokens: acls,
+        user_id: 'demo-' + (acls[0] || 'anon'),
+        compare_naive: true,
+        enable_cag
+      })
     });
-    const res = await r.json();
+
+    const res = await r.json().catch(() => ({ detail: 'Failed to parse JSON response from server' }));
+
+    if (!r.ok) {
+      const msg = res && res.detail ? res.detail : `Server returned HTTP ${r.status}: ${r.statusText}`;
+      if (errorAlert && errorMsg) {
+        errorMsg.textContent = msg;
+        errorAlert.style.display = 'block';
+        errorAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      document.getElementById('resultCard').style.display = 'none';
+      return;
+    }
+
     renderResult(res);
     await refreshReport();
   } catch (err) {
     console.error('Query failed:', err);
+    if (errorAlert && errorMsg) {
+      errorMsg.textContent = 'Network or client error: ' + (err.message || String(err));
+      errorAlert.style.display = 'block';
+      errorAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    document.getElementById('resultCard').style.display = 'none';
+  } finally {
+    if (queryBtn) {
+      queryBtn.disabled = false;
+      queryBtn.textContent = 'Run Query';
+    }
   }
 }
 
 function renderResult(res) {
-  document.getElementById('resultCard').style.display = 'block';
+  if (!res) return;
+  const card = document.getElementById('resultCard');
+  card.style.display = 'block';
+
   const rb = document.getElementById('routeBadge');
-  rb.textContent = `${res.route_taken} | ${res.latency_ms} ms`;
+  const route = res.route_taken || 'unknown_lane';
+  const latency = res.latency_ms != null ? res.latency_ms : 0;
+  rb.textContent = `${route} | ${latency} ms`;
   rb.className = 'pill ' + (res.cache_hit ? 'pass' : 'neutral');
 
-  document.getElementById('rewriteLine').textContent = res.was_rewritten
-    ? `Referent Gate rewrote query -> "${res.canonical_query}"`
-    : `Canonical query: "${res.canonical_query}" (cache_eligible=${res.cache_eligible})`;
-
-  if (res.route_taken === 'cag_lane') {
-    document.getElementById('groundedStatus').innerHTML = `<span class="pill pass">CAG PREFIX HIT (No Retrieval | ${escapeHtml(res.cag_prefix_key || '')})</span>`;
-  } else if (res.cag_fallback_triggered) {
-    document.getElementById('groundedStatus').innerHTML = `<span class="pill neutral">CAG GAP DETECTED &rarr; RAG FALLBACK (${escapeHtml(res.cag_prefix_key || '')})</span>`;
+  const rewriteLine = document.getElementById('rewriteLine');
+  if (res.was_rewritten) {
+    rewriteLine.textContent = `Referent Gate rewrote query -> "${res.canonical_query || ''}"`;
   } else {
-    document.getElementById('groundedStatus').innerHTML = res.cache_hit
+    rewriteLine.textContent = `Canonical query: "${res.canonical_query || ''}" (cache_eligible=${res.cache_eligible ?? true})`;
+  }
+
+  const groundedStatus = document.getElementById('groundedStatus');
+  if (res.route_taken === 'cag_lane') {
+    groundedStatus.innerHTML = `<span class="pill pass">CAG PREFIX HIT (No Retrieval | ${escapeHtml(res.cag_prefix_key || '')})</span>`;
+  } else if (res.cag_fallback_triggered) {
+    groundedStatus.innerHTML = `<span class="pill neutral">CAG GAP DETECTED &rarr; RAG FALLBACK (${escapeHtml(res.cag_prefix_key || '')})</span>`;
+  } else {
+    groundedStatus.innerHTML = res.cache_hit
       ? `<span class="pill pass">SAFE CACHE HIT (LLM skipped)</span>`
       : `<span class="pill neutral">CACHE MISS &rarr; LIVE RAG</span>`;
   }
-  document.getElementById('groundedAnswer').textContent = res.answer;
+  document.getElementById('groundedAnswer').textContent = res.answer || '(No answer text returned)';
 
   const gbox = document.getElementById('gatesBox');
   if (res.gate_report) {
@@ -323,9 +386,10 @@ function renderResult(res) {
       ['G2 Overlap', gr.gate_evidence_overlap],
       ['G4 Support', gr.gate_fresh_support],
     ];
-    gbox.innerHTML = items.map(([label, g]) =>
-      `<span class="pill ${g.passed ? 'pass' : 'fail'}" title="${escapeHtml(g.detail)}">${escapeHtml(label)}: ${g.passed ? 'PASS' : 'FAIL'}</span>`
-    ).join('');
+    gbox.innerHTML = items.map(([label, g]) => {
+      if (!g) return '';
+      return `<span class="pill ${g.passed ? 'pass' : 'fail'}" title="${escapeHtml(g.detail || '')}">${escapeHtml(label)}: ${g.passed ? 'PASS' : 'FAIL'}</span>`;
+    }).filter(Boolean).join('');
   } else {
     gbox.innerHTML = `<span class="muted">No prior cached candidate evaluated yet.</span>`;
   }
@@ -337,11 +401,13 @@ function renderResult(res) {
     document.getElementById('naiveReason').textContent = '';
   } else {
     document.getElementById('naiveStatus').innerHTML = nc.is_stale_or_unsafe
-      ? `<span class="pill fail">UNSAFE HIT SERVED (sim=${escapeHtml(nc.query_similarity)})</span>`
-      : `<span class="pill pass">SAFE HIT (sim=${escapeHtml(nc.query_similarity)})</span>`;
+      ? `<span class="pill fail">UNSAFE HIT SERVED (sim=${escapeHtml(nc.query_similarity ?? '')})</span>`
+      : `<span class="pill pass">SAFE HIT (sim=${escapeHtml(nc.query_similarity ?? '')})</span>`;
     document.getElementById('naiveAnswer').textContent = nc.candidate_answer || '';
     document.getElementById('naiveReason').textContent = nc.unsafe_reason ? `Why unsafe: ${nc.unsafe_reason}` : '';
   }
+
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 async function updateDocWebhook() {

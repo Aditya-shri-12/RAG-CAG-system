@@ -21,7 +21,7 @@ Copy `.env.example` to `.env` (already created locally, gitignored—never put s
 ```env
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key_here
-LLM_MODEL=gemini-3.8-flash
+LLM_MODEL=gemini-flash-lite-latest
 ```
 
 *(Other OpenAI-compatible providers such as **Groq**, **OpenRouter**, **Ollama** at `http://localhost:11434/v1`, or **vLLM** work by setting `LLM_PROVIDER=openai_compat`, `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL`.)*

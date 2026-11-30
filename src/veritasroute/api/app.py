@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
@@ -77,6 +78,7 @@ def _build_llm(settings: Settings) -> InferenceBackend:
                 model=settings.llm_model,
                 timeout_seconds=settings.llm_timeout_seconds,
                 send_prefix_header=False,
+                fallback_models=["gemini-flash-lite-latest", "gemini-3.5-flash-lite"],
             )
         logger.warning(
             "LLM_PROVIDER=gemini but GEMINI_API_KEY is empty; falling back to DeterministicMockLLM."
@@ -195,7 +197,21 @@ def create_app(
     @app.post("/v1/query", response_model=QueryResponse)
     async def query_endpoint(payload: QueryRequest, request: Request) -> QueryResponse:
         _enforce_rate_limit(request)
-        return await engine.handle_query(payload)
+        try:
+            return await engine.handle_query(payload)
+        except httpx.HTTPStatusError as exc:
+            err_msg = exc.response.text[:300]
+            logger.error("Query failed due to upstream LLM status %s: %s", exc.response.status_code, err_msg)
+            raise HTTPException(
+                status_code=503,
+                detail=f"Upstream LLM Provider Unavailable ({exc.response.status_code}): {err_msg}",
+            ) from exc
+        except httpx.RequestError as exc:
+            logger.error("Query failed due to upstream LLM connection error: %s", exc)
+            raise HTTPException(
+                status_code=503,
+                detail=f"Cannot reach Upstream LLM Provider: {exc}",
+            ) from exc
 
     @app.post("/v1/chat/completions")
     async def openai_chat_completions(payload: OpenAIChatRequest, request: Request) -> JSONResponse:
@@ -204,17 +220,31 @@ def create_app(
             raise HTTPException(status_code=400, detail="messages cannot be empty")
         user_query = payload.messages[-1].content
         history = payload.messages[:-1]
-        res = await engine.handle_query(
-            QueryRequest(
-                query=user_query,
-                domain=payload.domain,
-                history=history,
-                user_id=payload.user_id,
-                acl_tokens=payload.acl_tokens,
-                tenant_id=payload.tenant_id,
-                enable_cag=payload.enable_cag,
+        try:
+            res = await engine.handle_query(
+                QueryRequest(
+                    query=user_query,
+                    domain=payload.domain,
+                    history=history,
+                    user_id=payload.user_id,
+                    acl_tokens=payload.acl_tokens,
+                    tenant_id=payload.tenant_id,
+                    enable_cag=payload.enable_cag,
+                )
             )
-        )
+        except httpx.HTTPStatusError as exc:
+            err_msg = exc.response.text[:300]
+            logger.error("Chat completion failed due to upstream LLM status %s: %s", exc.response.status_code, err_msg)
+            raise HTTPException(
+                status_code=503,
+                detail=f"Upstream LLM Provider Unavailable ({exc.response.status_code}): {err_msg}",
+            ) from exc
+        except httpx.RequestError as exc:
+            logger.error("Chat completion failed due to upstream LLM connection error: %s", exc)
+            raise HTTPException(
+                status_code=503,
+                detail=f"Cannot reach Upstream LLM Provider: {exc}",
+            ) from exc
         body = {
             "id": f"chatcmpl-{res.request_id}",
             "object": "chat.completion",

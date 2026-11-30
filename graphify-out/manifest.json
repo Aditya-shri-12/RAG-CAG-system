@@ -30,9 +30,9 @@
     "semantic_hash": "04189e3627cdf0ded4aa7b57fbb94557"
   },
   "src/veritasroute/adapters/openai_compat.py": {
-    "mtime": 1796059053.1221688,
-    "seen": 1796059964.873455,
-    "ast_hash": "f3e7b33f9b97f763be40511ea9ebf1a7",
+    "mtime": 1796061065.7363942,
+    "seen": 1796061610.1989534,
+    "ast_hash": "2451e914b0db7545dca53422d9197609",
     "semantic_hash": ""
   },
   "src/veritasroute/adapters/retriever_base.py": {
@@ -48,10 +48,10 @@
     "semantic_hash": "4c6d66099cebff010f2c2f95d8db3d2e"
   },
   "src/veritasroute/api/app.py": {
-    "mtime": 1795971276.8796842,
-    "seen": 1795971806.1800704,
-    "ast_hash": "e9c3d74e332376964d2e82a82dab4d63",
-    "semantic_hash": "e9c3d74e332376964d2e82a82dab4d63"
+    "mtime": 1796061123.5934913,
+    "seen": 1796061610.198958,
+    "ast_hash": "35dc9b5c49f1ecd80d7efe2dad71a078",
+    "semantic_hash": ""
   },
   "src/veritasroute/api/rate_limit.py": {
     "mtime": 1795940221.2611732,
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/veritasroute/config.py": {
-    "mtime": 1796058771.651312,
-    "seen": 1796059964.8734674,
-    "ast_hash": "cd507395315b23736b5b96cb86af7644",
+    "mtime": 1796061012.721505,
+    "seen": 1796061610.198965,
+    "ast_hash": "a0d18f6cd6febf095c4647d9c3cbae2c",
     "semantic_hash": ""
   },
   "src/veritasroute/domain/acl.py": {
@@ -174,10 +174,10 @@
     "semantic_hash": "b25f96f3fc9906e2f182fe470ae69d38"
   },
   "tests/integration/test_api_e2e.py": {
-    "mtime": 1795943160.2523932,
-    "seen": 1795943339.9606414,
-    "ast_hash": "7f0e3992d85f211debb340c42093b325",
-    "semantic_hash": "7f0e3992d85f211debb340c42093b325"
+    "mtime": 1796061430.5166824,
+    "seen": 1796061610.198977,
+    "ast_hash": "7e9f562d47bedccb88def347adf2271e",
+    "semantic_hash": ""
   },
   "tests/unit/test_acl.py": {
     "mtime": 1795940254.5145476,
@@ -234,10 +234,10 @@
     "semantic_hash": "cac5b4715d23d610458d897ac3d4f651"
   },
   "docs/DEPLOYMENT.md": {
-    "mtime": 1795971704.9270215,
-    "seen": 1795971806.1801202,
-    "ast_hash": "51b739d6ce28ba30c9cd1a41a5707094",
-    "semantic_hash": "51b739d6ce28ba30c9cd1a41a5707094"
+    "mtime": 1796061572.9774358,
+    "seen": 1796061610.1989913,
+    "ast_hash": "966bfc7fa34d882097d8d810a82ab1c6",
+    "semantic_hash": ""
   },
   "docs/PRD.md": {
     "mtime": 1795938248.184684,
@@ -258,15 +258,15 @@
     "semantic_hash": "a98ffef50a6cd75434ed035bc75f26db"
   },
   "src/veritasroute/ui/index.html": {
-    "mtime": 1796059019.5642023,
-    "seen": 1796059964.8734996,
-    "ast_hash": "7f7b118556fd5dce5c2f822e28e58fd5",
+    "mtime": 1796061172.887492,
+    "seen": 1796061610.1989958,
+    "ast_hash": "691725f709412fac6b794836e741eabc",
     "semantic_hash": ""
   },
   "PROJECT_SUMMARY.md": {
-    "mtime": 1796059639.9622428,
-    "seen": 1796059964.8734903,
-    "ast_hash": "984ea59257056bca0edceeed6dac0bff",
+    "mtime": 1796061594.1257262,
+    "seen": 1796061610.198987,
+    "ast_hash": "a93f30085752d92e77de32a94a391026",
     "semantic_hash": ""
   },
   "src/veritasroute/routing/cag_compiler.py": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "tests/unit/test_gemini_config.py": {
-    "mtime": 1796059545.6912131,
-    "seen": 1796059964.8734848,
-    "ast_hash": "b76b704a8adef7252831ade33009f538",
+    "mtime": 1796061200.156553,
+    "seen": 1796061610.198982,
+    "ast_hash": "42ed51d7e4dfa9ba45101440b5f1952d",
     "semantic_hash": ""
   },
   "tests/unit/test_qdrant_adapter.py": {
@@ -312,9 +312,9 @@
     "semantic_hash": "c274b4ee6a063f3b48598aaa0ff987e2"
   },
   "BUG_REPORT.md": {
-    "mtime": 1795972801.494828,
-    "seen": 1796059964.8734894,
-    "ast_hash": "b2d2c1d20d7e09db0cd68c6cb75e7009",
+    "mtime": 1796060011.5697353,
+    "seen": 1796061610.198986,
+    "ast_hash": "68cee38b30e5930efc9778100112f342",
     "semantic_hash": ""
   }
 }

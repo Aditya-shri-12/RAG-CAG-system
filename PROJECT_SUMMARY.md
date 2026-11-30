@@ -11,7 +11,7 @@
 - **Quality & Safety Baseline:**
   - `uv run ruff check .` — `All checks passed!`
   - `uv run pyright` — `0 errors, 0 warnings, 0 informations`
-  - `uv run pytest -v` — `23 passed` (including regression tests for empty hash rejection, contraction polarity flips, extended number mapping, multi-gap extraction, and threshold validation)
+  - `uv run pytest -v` — `24 passed` (including upstream 503 status translation, empty hash rejection, contraction polarity flips, extended number mapping, multi-gap extraction, and threshold validation)
   - `uv run python -m veritasroute.eval.runner --dataset tests/benchmarks/drift_and_multiturn.json --max-usr 0.01` *(offline deterministic benchmark)* — `Total Queries: 30`, `Naive Hits: 15 (Unsafe: 10, USR: 66.67%)`, `Grounded Hits: 6 (Unsafe: 0, USR: 0.00%)`, `Unsafe Blocked: 10`, `VERDICT: PASS`
   - Knowledge Graph (`graphify-out/`): `GRAPH_REPORT.md`, `graph.json`, `graph.html`
 
@@ -66,3 +66,4 @@
 | `2026-11-29` | Milestone 2: Bounded CAG Lane + Gap Fallback + GPU Compose | Implemented `routing/cag_compiler.py`, wired `CAG_LANE` + `[NEED_RETRIEVAL]` RAG fallback, `/v1/domains/cag`, Demo UI presets `6a`/`6b`, and `deploy/docker-compose.gpu.yml`. | `ruff` pass, `pyright` 0 errors, `pytest` 16 passed, USR benchmark `0.00%` (`PASS`) |
 | `2026-11-29` | Milestone 3: Gemini API + Qdrant Adapter + Gate 4 Hardening + 28-Query Eval | Added `LLM_PROVIDER=gemini` + `.env`, `QdrantRetrieverAdapter`, rank-aware `top1_match` & number-word/stem Gate 4 hardening, fixed `LocalHybridRetriever` negative-IDF floor, and expanded benchmark to 28 queries. | `ruff` pass, `pyright` 0 errors, `pytest` 19 passed, 28-query USR benchmark `0.00%` (`PASS`) |
 | `2026-11-30` | Bug Remediation & Security Hardening (BUG-001 through BUG-030) | Multi-tenant shadow isolation (`tenant_id`), Gate 2 empty hash rejection, Gate 4 contraction polarity (`won't`/`can't`) & extended number words, CAG multi-gap extraction & zero-token ceiling, threshold bounds validation, Qdrant payload scroll compatibility, and UI XSS escaping. | `ruff` pass, `pyright` 0 errors, `pytest` 23 passed, 30-query USR benchmark `0.00%` (`PASS`) |
+| `2026-11-30` | Resilience & UI Error Observability | Added automatic fallback retry (`gemini-flash-lite-latest` / `gemini-3.5-flash-lite`) for upstream 503/429 spikes, translated raw ASGI errors to clean HTTP 503, and added prominent UI Error Alert banner + scroll-to-card and button state handling. | `ruff` pass, `pyright` 0 errors, `pytest` 24 passed, 30-query USR benchmark `0.00%` (`PASS`) |

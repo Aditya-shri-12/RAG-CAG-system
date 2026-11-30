@@ -1,5 +1,8 @@
 """End-to-end integration tests for FastAPI proxy, Demo UI, webhooks, ACLs, and Shadow Report."""
 
+from typing import Any
+
+import httpx
 from fastapi.testclient import TestClient
 
 from veritasroute.adapters.local_rag import LocalHybridRetriever
@@ -180,3 +183,22 @@ def test_cag_lane_prefix_hit_gap_fallback_and_doc_rebuild() -> None:
         assert rebuilt["route_taken"] == "cag_lane"
         assert rebuilt["cag_prefix_key"] != initial_prefix
         assert "99.99%" in rebuilt["answer"]
+
+
+def test_upstream_llm_error_translation_returns_503() -> None:
+    from veritasroute.adapters.llm_base import GenerationResult
+
+    class FailingLLM:
+        async def generate(self, *args: Any, **kwargs: Any) -> GenerationResult:
+            req = httpx.Request("POST", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+            resp = httpx.Response(503, text='{"error": "high demand spike"}', request=req)
+            raise httpx.HTTPStatusError("503 Service Unavailable", request=req, response=resp)
+
+    app = create_app(llm=FailingLLM())  # type: ignore[arg-type]
+    with TestClient(app) as client:
+        r = client.post(
+            "/v1/query",
+            json={"query": "Uncached new question?", "domain": "general", "acl_tokens": ["public"]},
+        )
+        assert r.status_code == 503
+        assert "Upstream LLM Provider Unavailable" in r.json()["detail"]

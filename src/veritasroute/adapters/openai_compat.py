@@ -1,10 +1,13 @@
 """Deterministic offline LLM backend and OpenAI-compatible HTTP client."""
 
+import logging
 import re
 
 import httpx
 
 from veritasroute.adapters.llm_base import GenerationResult
+
+logger = logging.getLogger("veritasroute.adapters.openai_compat")
 
 _CONTEXT_LINE_RE = re.compile(r"^\[(?P<doc_id>[^\]]+)\]\s*(?P<text>.+)$", re.MULTILINE)
 _CAG_LINE_RE = re.compile(r"^\[(?P<doc_id>[^\]@]+)@[^\]]+\]\s*(?P<text>.+)$", re.MULTILINE)
@@ -117,12 +120,14 @@ class OpenAICompatBackend:
         model: str,
         timeout_seconds: float = 30.0,
         send_prefix_header: bool = False,
+        fallback_models: list[str] | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
         self.timeout_seconds = timeout_seconds
         self.send_prefix_header = send_prefix_header
+        self.fallback_models: list[str] = list(fallback_models or [])
 
     async def generate(
         self,
@@ -136,28 +141,65 @@ class OpenAICompatBackend:
         if prefix_key and self.send_prefix_header:
             headers["X-Prefix-Cache-Key"] = prefix_key
 
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "max_tokens": max_tokens,
-            "temperature": 0.1,
-        }
-        async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
-            resp = await client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
+        models_to_try = [self.model]
+        for fm in self.fallback_models:
+            if fm not in models_to_try:
+                models_to_try.append(fm)
 
-        choices = data.get("choices", [])
-        if choices and isinstance(choices, list) and isinstance(choices[0], dict):
-            first = choices[0]
-            msg = first.get("message")
-            text = (msg.get("content") or "") if isinstance(msg, dict) else (first.get("text") or "")
-        else:
-            text = ""
-        usage = data.get("usage", {})
-        return GenerationResult(
-            text=str(text).strip(),
-            prompt_tokens=int(usage.get("prompt_tokens", 0)),
-            completion_tokens=int(usage.get("completion_tokens", 0)),
-            model=str(data.get("model", self.model)),
-        )
+        last_resp: httpx.Response | None = None
+        for attempt_model in models_to_try:
+            payload = {
+                "model": attempt_model,
+                "messages": messages,
+                "max_tokens": max_tokens,
+                "temperature": 0.1,
+            }
+            try:
+                async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+                    resp = await client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
+                    last_resp = resp
+                    if resp.status_code in (503, 404, 429) and attempt_model != models_to_try[-1]:
+                        logger.warning(
+                            "LLM model '%s' returned HTTP %s (%s). Retrying with fallback model...",
+                            attempt_model,
+                            resp.status_code,
+                            resp.text[:120],
+                        )
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+
+                choices = data.get("choices", [])
+                if choices and isinstance(choices, list) and isinstance(choices[0], dict):
+                    first = choices[0]
+                    msg = first.get("message")
+                    text = (msg.get("content") or "") if isinstance(msg, dict) else (first.get("text") or "")
+                else:
+                    text = ""
+                usage = data.get("usage", {})
+                return GenerationResult(
+                    text=str(text).strip(),
+                    prompt_tokens=int(usage.get("prompt_tokens", 0)),
+                    completion_tokens=int(usage.get("completion_tokens", 0)),
+                    model=str(data.get("model", attempt_model)),
+                )
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code in (503, 404, 429) and attempt_model != models_to_try[-1]:
+                    logger.warning(
+                        "LLM model '%s' HTTPStatusError (%s). Retrying next fallback...",
+                        attempt_model,
+                        exc.response.status_code,
+                    )
+                    continue
+                logger.error("LLM upstream error [%s]: %s", exc.response.status_code, exc.response.text[:300])
+                raise
+            except httpx.RequestError as exc:
+                if attempt_model != models_to_try[-1]:
+                    logger.warning("LLM request error on '%s': %s. Retrying next fallback...", attempt_model, exc)
+                    continue
+                logger.error("LLM connection error: %s", exc)
+                raise
+
+        if last_resp is not None:
+            last_resp.raise_for_status()
+        raise RuntimeError("No LLM models could be reached.")

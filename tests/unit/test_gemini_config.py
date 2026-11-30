@@ -10,13 +10,14 @@ def test_gemini_provider_wiring_and_empty_key_fallback() -> None:
     assert isinstance(no_key, DeterministicMockLLM)
 
     with_key = _build_llm(
-        Settings(llm_provider="gemini", gemini_api_key="test-gemini-key", llm_model="gemini-3.8-flash")
+        Settings(llm_provider="gemini", gemini_api_key="test-gemini-key")
     )
     assert isinstance(with_key, OpenAICompatBackend)
     assert with_key.base_url == "https://generativelanguage.googleapis.com/v1beta/openai"
     assert with_key.api_key == "test-gemini-key"
-    assert with_key.model == "gemini-3.8-flash"
+    assert with_key.model == "gemini-flash-lite-latest"
     assert with_key.send_prefix_header is False
+    assert "gemini-flash-lite-latest" in with_key.fallback_models
 
 
 def test_settings_threshold_validation() -> None:
