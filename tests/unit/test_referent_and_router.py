@@ -13,6 +13,10 @@ def test_referent_gate_rewrites_pronouns_and_blocks_chat_meta() -> None:
     assert rewritten.cache_eligible
     assert rewritten.was_rewritten
     assert "Enterprise" in rewritten.canonical_query
+    assert not rewritten.canonical_query.endswith("??")
+
+    one_query = resolve_referents("What is the uptime for one Enterprise plan?", history)
+    assert not one_query.was_rewritten
 
     chat_meta = resolve_referents("Can you summarize your previous answer?", history)
     assert not chat_meta.cache_eligible

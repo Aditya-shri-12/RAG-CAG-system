@@ -41,6 +41,9 @@ def compile_cag_pack(
     2. Deterministic sorting by ``doc_id`` so vLLM/SGLang prefix KV caches never bust on reorder.
     3. Token ceiling: returns ``None`` if compiled prefix exceeds ``max_tokens``.
     """
+    if max_tokens <= 0:
+        return None
+
     eligible = [
         doc
         for doc in documents
@@ -62,7 +65,7 @@ def compile_cag_pack(
         lines.append(f"[{doc.doc_id}@{doc.version_hash}] {clean_title}: {clean_text}")
         doc_ids.append(doc.doc_id)
         doc_versions[doc.doc_id] = doc.version_hash
-        required_acls.append([allowed_pack_acl])
+        required_acls.append(list(doc.acl_tokens))
 
     prefix_text = "\n".join(lines)
     token_est = estimate_tokens(prefix_text)
@@ -88,8 +91,8 @@ def compile_cag_pack(
 
 def extract_retrieval_gap(response_text: str) -> str | None:
     """Parse ``[NEED_RETRIEVAL: <distilled_query>]`` if the CAG lane detected a context gap."""
-    match = _NEED_RETRIEVAL_RE.search(response_text)
-    if not match:
+    matches = _NEED_RETRIEVAL_RE.findall(response_text)
+    if not matches:
         return None
-    distilled = match.group("query").strip()
-    return distilled or None
+    queries = [str(m).strip() for m in matches if str(m).strip()]
+    return " ".join(queries) if queries else None

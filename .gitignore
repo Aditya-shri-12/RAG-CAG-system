@@ -14,3 +14,6 @@ build/
 .gravitas/
 graphify-out/.graphify_*
 graphify-out/cache/
+graphify-out/20*
+graphify-out/memory/
+graphify-out/reflections/

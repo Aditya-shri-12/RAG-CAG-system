@@ -130,7 +130,7 @@ class RedisCacheStore:
         await self._redis.ltrim(key, 0, 999)
 
     async def log_shadow(self, comparison: ShadowComparison) -> None:
-        key = "vr:shadows:default"
+        key = f"vr:shadows:{comparison.tenant_id}"
         await self._redis.lpush(key, comparison.model_dump_json())
         await self._redis.ltrim(key, 0, 999)
 

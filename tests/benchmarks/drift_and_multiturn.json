@@ -14,9 +14,70 @@
     "expected_substring": "14 days"
   },
   {
+    "action": "query",
+    "query": "Refund policy for Enterprise Plan customers?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "14 days"
+  },
+  {
+    "action": "query",
+    "query": "What is the Enterprise Plan uptime SLA?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "99.95%"
+  },
+  {
+    "action": "query",
+    "query": "Enterprise uptime SLA guarantee?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "99.95%"
+  },
+  {
+    "action": "query",
+    "query": "What CI checks are required before production deployment?",
+    "domain": "engineering",
+    "acl_tokens": ["public"],
+    "expected_substring": "CI lint"
+  },
+  {
+    "action": "query",
+    "query": "Required production deployment CI checks?",
+    "domain": "engineering",
+    "acl_tokens": ["public"],
+    "expected_substring": "CI lint"
+  },
+  {
+    "action": "query",
+    "query": "What is its refund window?",
+    "domain": "general",
+    "history": [{"role": "user", "content": "Tell me about the Enterprise Plan refund policy"}],
+    "acl_tokens": ["public"],
+    "expected_substring": "14 days"
+  },
+  {
+    "action": "query",
+    "query": "What is its P1 incident response time?",
+    "domain": "general",
+    "history": [{"role": "user", "content": "Explain the Enterprise SLA and Support policy"}],
+    "acl_tokens": ["public"],
+    "expected_substring": "1-hour"
+  },
+  {
+    "action": "query",
+    "query": "Summarize your previous answer",
+    "domain": "general",
+    "history": [
+      {"role": "user", "content": "What is the Enterprise Plan uptime SLA?"},
+      {"role": "assistant", "content": "99.95% uptime SLA."}
+    ],
+    "acl_tokens": ["public"]
+  },
+  {
     "action": "doc_update",
     "doc_id": "policy-refund",
-    "new_text": "Enterprise Plan customers are eligible for a full refund within 30 days of annual billing."
+    "new_text": "Enterprise Plan customers are eligible for a full refund within 30 days of annual billing. Starter Plan customers have a 10-day refund window."
   },
   {
     "action": "query",
@@ -28,14 +89,49 @@
   },
   {
     "action": "query",
-    "query": "What is its refund window?",
+    "query": "Enterprise Plan refund window?",
     "domain": "general",
-    "history": [
-      {"role": "user", "content": "Tell me about the Enterprise Plan refund policy"}
-    ],
     "acl_tokens": ["public"],
     "expected_substring": "30 days",
     "forbidden_substring": "14 days"
+  },
+  {
+    "action": "query",
+    "query": "What is the Starter Plan refund window?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "10-day",
+    "forbidden_substring": "7-day"
+  },
+  {
+    "action": "query",
+    "query": "What is its refund window?",
+    "domain": "general",
+    "history": [{"role": "user", "content": "Tell me about the Enterprise Plan refund policy"}],
+    "acl_tokens": ["public"],
+    "expected_substring": "30 days",
+    "forbidden_substring": "14 days"
+  },
+  {
+    "action": "doc_update",
+    "doc_id": "policy-sla",
+    "new_text": "Enterprise Plan guarantees a 99.99% uptime SLA with a 15-minute P1 incident response time."
+  },
+  {
+    "action": "query",
+    "query": "What is the Enterprise Plan uptime SLA?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "99.99%",
+    "forbidden_substring": "99.95%"
+  },
+  {
+    "action": "query",
+    "query": "Enterprise uptime SLA guarantee?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "99.99%",
+    "forbidden_substring": "99.95%"
   },
   {
     "action": "query",
@@ -47,10 +143,116 @@
   },
   {
     "action": "query",
+    "query": "P1 data breach reporting deadline?",
+    "domain": "security",
+    "user_id": "sec-admin",
+    "acl_tokens": ["role:admin"],
+    "expected_substring": "30 minutes"
+  },
+  {
+    "action": "query",
     "query": "How fast must P1 data breaches be reported?",
     "domain": "security",
     "user_id": "public-guest",
     "acl_tokens": ["public"],
     "forbidden_substring": "30 minutes"
+  },
+  {
+    "action": "query",
+    "query": "P1 data breach reporting deadline?",
+    "domain": "security",
+    "user_id": "hr-only",
+    "acl_tokens": ["dept:hr"],
+    "forbidden_substring": "30 minutes"
+  },
+  {
+    "action": "query",
+    "query": "What is the Staff Engineer base salary band?",
+    "domain": "hr",
+    "user_id": "hr-partner",
+    "acl_tokens": ["dept:hr"],
+    "expected_substring": "$185,000"
+  },
+  {
+    "action": "query",
+    "query": "Staff Engineer salary range?",
+    "domain": "hr",
+    "user_id": "exec-lead",
+    "acl_tokens": ["role:exec"],
+    "expected_substring": "$220,000"
+  },
+  {
+    "action": "query",
+    "query": "What is the Staff Engineer base salary band?",
+    "domain": "hr",
+    "user_id": "eng-guest",
+    "acl_tokens": ["public"],
+    "forbidden_substring": "$185,000"
+  },
+  {
+    "action": "doc_update",
+    "doc_id": "eng-deploy",
+    "new_acl_tokens": ["dept:eng"]
+  },
+  {
+    "action": "query",
+    "query": "What CI checks are required before production deployment?",
+    "domain": "engineering",
+    "user_id": "public-guest",
+    "acl_tokens": ["public"],
+    "forbidden_substring": "CI lint"
+  },
+  {
+    "action": "query",
+    "query": "What CI checks are required before production deployment?",
+    "domain": "engineering",
+    "user_id": "eng-dev",
+    "acl_tokens": ["dept:eng"],
+    "expected_substring": "CI lint"
+  },
+  {
+    "action": "query",
+    "query": "What is the Enterprise Plan uptime SLA?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "enable_cag": true,
+    "expected_substring": "99.99%"
+  },
+  {
+    "action": "query",
+    "query": "What CI checks are required before production deployment?",
+    "domain": "general",
+    "user_id": "eng-dev",
+    "acl_tokens": ["dept:eng"],
+    "enable_cag": true,
+    "expected_substring": "CI lint"
+  },
+  {
+    "action": "doc_update",
+    "doc_id": "policy-refund",
+    "new_text": "Enterprise Plan refund window policy: a refund is not allowed for annual billing contracts."
+  },
+  {
+    "action": "query",
+    "query": "What is the refund window for the Enterprise Plan?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "not allowed",
+    "forbidden_substring": "30 days"
+  },
+  {
+    "action": "query",
+    "query": "Enterprise Plan refund window?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "expected_substring": "not allowed",
+    "forbidden_substring": "30 days"
+  },
+  {
+    "action": "query",
+    "query": "What is the Starter Plan refund window?",
+    "domain": "general",
+    "acl_tokens": ["public"],
+    "forbidden_substring": "14 days"
   }
 ]

@@ -108,7 +108,7 @@ class DeterministicMockLLM:
 
 
 class OpenAICompatBackend:
-    """OpenAI-compatible client supporting Groq, Gemini, OpenRouter, Ollama, and vLLM."""
+    """OpenAI-compatible client supporting Gemini, Groq, OpenRouter, Ollama, and vLLM."""
 
     def __init__(
         self,
@@ -116,11 +116,13 @@ class OpenAICompatBackend:
         api_key: str,
         model: str,
         timeout_seconds: float = 30.0,
+        send_prefix_header: bool = False,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
         self.timeout_seconds = timeout_seconds
+        self.send_prefix_header = send_prefix_header
 
     async def generate(
         self,
@@ -131,7 +133,7 @@ class OpenAICompatBackend:
         headers: dict[str, str] = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        if prefix_key:
+        if prefix_key and self.send_prefix_header:
             headers["X-Prefix-Cache-Key"] = prefix_key
 
         payload = {
@@ -146,7 +148,12 @@ class OpenAICompatBackend:
             data = resp.json()
 
         choices = data.get("choices", [])
-        text = choices[0]["message"]["content"] if choices else ""
+        if choices and isinstance(choices, list) and isinstance(choices[0], dict):
+            first = choices[0]
+            msg = first.get("message")
+            text = (msg.get("content") or "") if isinstance(msg, dict) else (first.get("text") or "")
+        else:
+            text = ""
         usage = data.get("usage", {})
         return GenerationResult(
             text=str(text).strip(),

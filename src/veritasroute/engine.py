@@ -1,6 +1,7 @@
 """Core VeritasRoute orchestration engine wiring routing, 4-gate caching, and shadow eval."""
 
 import hashlib
+import logging
 import time
 import uuid
 from collections.abc import Callable, Sequence
@@ -41,6 +42,9 @@ from veritasroute.routing.router import decide_route
 
 def _chunk_text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+logger = logging.getLogger("veritasroute.engine")
 
 
 class VeritasEngine:
@@ -119,6 +123,7 @@ class VeritasEngine:
                 referent=referent,
                 user_ctx=user_ctx,
                 t0=t0,
+                q_vec=q_vec,
             )
             if cag_response is not None:
                 return cag_response
@@ -144,6 +149,28 @@ class VeritasEngine:
                         await self._record_trace(
                             request_id, req, RouteType.PRE_CACHE, True, elapsed, cand.cited_sources, None
                         )
+                        naive_pre = (
+                            NaiveCacheComparison(
+                                would_hit=True,
+                                candidate_answer=cand.answer_text,
+                                query_similarity=round(sim, 4),
+                                is_stale_or_unsafe=False,
+                            )
+                            if (req.compare_naive or shadow_mode)
+                            else None
+                        )
+                        if naive_pre is not None:
+                            await self.store.log_shadow(
+                                ShadowComparison(
+                                    request_id=request_id,
+                                    tenant_id=req.tenant_id,
+                                    query=req.query,
+                                    naive_would_hit=True,
+                                    naive_is_unsafe=False,
+                                    grounded_would_hit=True,
+                                    grounded_is_unsafe=False,
+                                )
+                            )
                         return QueryResponse(
                             request_id=request_id,
                             answer=cand.answer_text,
@@ -155,14 +182,7 @@ class VeritasEngine:
                             latency_ms=elapsed,
                             cited_sources=cand.cited_sources,
                             gate_report=None,
-                            naive_comparison=NaiveCacheComparison(
-                                would_hit=True,
-                                candidate_answer=cand.answer_text,
-                                query_similarity=round(sim, 4),
-                                is_stale_or_unsafe=False,
-                            )
-                            if req.compare_naive
-                            else None,
+                            naive_comparison=naive_pre if req.compare_naive else None,
                         )
 
         # Standard Path: Run Retrieval first so Grounded Gates inspect live evidence + versions
@@ -229,6 +249,7 @@ class VeritasEngine:
                 await self.store.log_shadow(
                     ShadowComparison(
                         request_id=request_id,
+                        tenant_id=req.tenant_id,
                         query=req.query,
                         naive_would_hit=naive_comp.would_hit,
                         naive_is_unsafe=naive_comp.is_stale_or_unsafe,
@@ -290,6 +311,7 @@ class VeritasEngine:
             await self.store.log_shadow(
                 ShadowComparison(
                     request_id=request_id,
+                    tenant_id=req.tenant_id,
                     query=req.query,
                     naive_would_hit=naive_comp.would_hit,
                     naive_is_unsafe=naive_comp.is_stale_or_unsafe,
@@ -354,14 +376,25 @@ class VeritasEngine:
         referent: ReferentResolution,
         user_ctx: UserContext,
         t0: float,
+        q_vec: list[float] | None = None,
     ) -> QueryResponse | None:
         """Run bounded CAG prefix inference and fall back to RAG if a context gap is signaled."""
         pack = self._get_or_compile_cag_pack(req.tenant_id, req.domain)
         if pack is None:
+            logger.warning(
+                "CAG lane requested for domain=%s tenant=%s but pack could not be compiled; falling through to RAG.",
+                req.domain,
+                req.tenant_id,
+            )
             return None
 
         acl_ok, _ = is_user_authorized(user_ctx, pack.required_acl_tokens)
         if not acl_ok:
+            logger.warning(
+                "User=%s denied by ACL for CAG pack in domain=%s; falling through.",
+                user_ctx.user_id,
+                req.domain,
+            )
             return None
 
         cag_messages = [
@@ -378,6 +411,8 @@ class VeritasEngine:
         ]
         gen_res = await self.llm.generate(cag_messages, prefix_key=pack.prefix_key)
         gap_query = extract_retrieval_gap(gen_res.text)
+        query_vec = q_vec if q_vec is not None else self.embedder.embed(referent.canonical_query)
+        shadow_mode = self.settings.shadow_mode_default if req.shadow_mode is None else req.shadow_mode
 
         if gap_query is None:
             cited_sources = [
@@ -400,6 +435,40 @@ class VeritasEngine:
                 cag_prefix_key=pack.prefix_key,
                 cag_fallback_triggered=False,
             )
+            naive_cag: NaiveCacheComparison | None = None
+            if req.compare_naive or shadow_mode:
+                cag_chunks = [
+                    RetrievedChunk(
+                        chunk_id=f"{doc_id}:{pack.doc_versions[doc_id]}:0",
+                        doc_id=doc_id,
+                        version_hash=pack.doc_versions[doc_id],
+                        acl_tokens=pack.required_acl_tokens[idx],
+                        text="",
+                        score=1.0,
+                    )
+                    for idx, doc_id in enumerate(pack.doc_ids)
+                ]
+                naive_cag = await self._evaluate_naive_counterfactual(
+                    req=req,
+                    q_vec=query_vec,
+                    fresh_chunks=cag_chunks,
+                    live_doc_versions=pack.doc_versions,
+                    user_ctx=user_ctx,
+                    referent_eligible=referent.cache_eligible,
+                )
+                await self.store.log_shadow(
+                    ShadowComparison(
+                        request_id=request_id,
+                        tenant_id=req.tenant_id,
+                        query=req.query,
+                        naive_would_hit=naive_cag.would_hit,
+                        naive_is_unsafe=naive_cag.is_stale_or_unsafe,
+                        naive_unsafe_reason=naive_cag.unsafe_reason,
+                        grounded_would_hit=True,
+                        grounded_is_unsafe=False,
+                        gate_report=None,
+                    )
+                )
             return QueryResponse(
                 request_id=request_id,
                 answer=gen_res.text,
@@ -411,7 +480,7 @@ class VeritasEngine:
                 latency_ms=elapsed,
                 cited_sources=cited_sources,
                 gate_report=None,
-                naive_comparison=None,
+                naive_comparison=naive_cag if req.compare_naive else None,
                 cag_prefix_key=pack.prefix_key,
                 cag_fallback_triggered=False,
             )
@@ -440,6 +509,30 @@ class VeritasEngine:
             cag_prefix_key=pack.prefix_key,
             cag_fallback_triggered=True,
         )
+        naive_gap: NaiveCacheComparison | None = None
+        if req.compare_naive or shadow_mode:
+            live_doc_versions = await self.retriever.get_doc_versions([c.doc_id for c in fresh_chunks])
+            naive_gap = await self._evaluate_naive_counterfactual(
+                req=req,
+                q_vec=query_vec,
+                fresh_chunks=fresh_chunks,
+                live_doc_versions=live_doc_versions,
+                user_ctx=user_ctx,
+                referent_eligible=referent.cache_eligible,
+            )
+            await self.store.log_shadow(
+                ShadowComparison(
+                    request_id=request_id,
+                    tenant_id=req.tenant_id,
+                    query=req.query,
+                    naive_would_hit=naive_gap.would_hit,
+                    naive_is_unsafe=naive_gap.is_stale_or_unsafe,
+                    naive_unsafe_reason=naive_gap.unsafe_reason,
+                    grounded_would_hit=False,
+                    grounded_is_unsafe=False,
+                    gate_report=None,
+                )
+            )
         return QueryResponse(
             request_id=request_id,
             answer=rag_res.text,
@@ -451,7 +544,7 @@ class VeritasEngine:
             latency_ms=elapsed,
             cited_sources=cited_sources,
             gate_report=None,
-            naive_comparison=None,
+            naive_comparison=naive_gap if req.compare_naive else None,
             cag_prefix_key=pack.prefix_key,
             cag_fallback_triggered=True,
         )
@@ -521,7 +614,8 @@ class VeritasEngine:
                 "role": "system",
                 "content": (
                     "You are a precise enterprise assistant. Answer ONLY using the provided "
-                    "source documents and cite [doc_id]."
+                    "source documents, preserve exact numbers, percentages, and durations from the "
+                    "sources, and cite [doc_id]."
                 ),
             },
             {

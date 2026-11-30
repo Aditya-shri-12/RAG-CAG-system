@@ -149,6 +149,7 @@ class ShadowComparison(BaseModel):
     """Counterfactual comparison between a naive semantic cache and VeritasRoute."""
 
     request_id: str
+    tenant_id: str = "default"
     query: str
     naive_would_hit: bool
     naive_is_unsafe: bool

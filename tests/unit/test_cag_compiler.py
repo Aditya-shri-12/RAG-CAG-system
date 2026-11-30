@@ -50,7 +50,15 @@ def test_cag_pack_respects_token_ceiling_and_parses_gap_tag() -> None:
         text="word " * 200,
     )
     assert compile_cag_pack("general", [doc], max_tokens=50) is None
+    assert compile_cag_pack("general", [doc], max_tokens=0) is None
+    assert compile_cag_pack("general", [doc], max_tokens=-1) is None
     assert extract_retrieval_gap("[NEED_RETRIEVAL: What are the CI deployment checks?]") == (
         "What are the CI deployment checks?"
+    )
+    assert (
+        extract_retrieval_gap(
+            "[NEED_RETRIEVAL: What are CI checks?] between [NEED_RETRIEVAL: What is support SLA?]"
+        )
+        == "What are CI checks? What is support SLA?"
     )
     assert extract_retrieval_gap("Based on CAG [policy-sla]: 99.95%") is None

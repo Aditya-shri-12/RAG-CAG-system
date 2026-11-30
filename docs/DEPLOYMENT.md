@@ -15,17 +15,16 @@ Open `http://localhost:8000/` to use the built-in **Interactive Demo UI**.
 
 By default (`CACHE_BACKEND=sqlite`, `LLM_PROVIDER=mock`), everything runs offline with zero API keys.
 
-### Optional: Connect a Real Free/Cheap LLM API
-Copy `.env.example` to `.env` and set:
+### Connect Google Gemini (Recommended Free/Low-Cost Setup)
+Copy `.env.example` to `.env` (already created locally, gitignored—never put secrets in `.venv`) and paste your key:
 
 ```env
-LLM_PROVIDER=openai_compat
-LLM_BASE_URL=https://api.groq.com/openai/v1
-LLM_API_KEY=your_groq_key_here
-LLM_MODEL=llama-3.1-8b-instant
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key_here
+LLM_MODEL=gemini-3.8-flash
 ```
 
-(Works identically with **Gemini OpenAI-compat**, **OpenRouter**, **Ollama** at `http://localhost:11434/v1`, or **vLLM**.)
+*(Other OpenAI-compatible providers such as **Groq**, **OpenRouter**, **Ollama** at `http://localhost:11434/v1`, or **vLLM** work by setting `LLM_PROVIDER=openai_compat`, `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL`.)*
 
 ---
 

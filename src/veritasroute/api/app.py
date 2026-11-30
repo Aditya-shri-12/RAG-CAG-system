@@ -17,6 +17,8 @@ from veritasroute import __version__
 from veritasroute.adapters.llm_base import InferenceBackend
 from veritasroute.adapters.local_rag import LocalHybridRetriever, default_sample_documents
 from veritasroute.adapters.openai_compat import DeterministicMockLLM, OpenAICompatBackend
+from veritasroute.adapters.qdrant_rag import QdrantRetrieverAdapter
+from veritasroute.adapters.retriever_base import RetrieverAdapter
 from veritasroute.api.rate_limit import SlidingWindowRateLimiter
 from veritasroute.cache.interfaces import CacheStore
 from veritasroute.cache.redis_store import RedisCacheStore
@@ -55,11 +57,36 @@ def _build_store(settings: Settings) -> CacheStore:
     return SQLiteCacheStore(db_path=settings.sqlite_path)
 
 
+def _build_retriever(settings: Settings) -> RetrieverAdapter:
+    if settings.retriever_backend == "qdrant":
+        return QdrantRetrieverAdapter(
+            base_url=settings.qdrant_url,
+            collection=settings.qdrant_collection,
+            api_key=settings.qdrant_api_key,
+        )
+    return LocalHybridRetriever()
+
+
 def _build_llm(settings: Settings) -> InferenceBackend:
-    if settings.llm_provider == "openai_compat" and settings.llm_api_key:
+    if settings.llm_provider == "gemini":
+        key = (settings.gemini_api_key or settings.llm_api_key).strip()
+        if key:
+            return OpenAICompatBackend(
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+                api_key=key,
+                model=settings.llm_model,
+                timeout_seconds=settings.llm_timeout_seconds,
+                send_prefix_header=False,
+            )
+        logger.warning(
+            "LLM_PROVIDER=gemini but GEMINI_API_KEY is empty; falling back to DeterministicMockLLM."
+        )
+        return DeterministicMockLLM()
+
+    if settings.llm_provider == "openai_compat" and settings.llm_api_key.strip():
         return OpenAICompatBackend(
             base_url=settings.llm_base_url,
-            api_key=settings.llm_api_key,
+            api_key=settings.llm_api_key.strip(),
             model=settings.llm_model,
             timeout_seconds=settings.llm_timeout_seconds,
         )
@@ -69,7 +96,7 @@ def _build_llm(settings: Settings) -> InferenceBackend:
 def create_app(
     settings: Settings | None = None,
     store: CacheStore | None = None,
-    retriever: LocalHybridRetriever | None = None,
+    retriever: RetrieverAdapter | None = None,
     llm: InferenceBackend | None = None,
 ) -> FastAPI:
     """Create configured FastAPI app with injectable dependencies for tests and production."""
@@ -77,21 +104,23 @@ def create_app(
     logging.basicConfig(level=getattr(logging, cfg.log_level.upper(), logging.INFO))
 
     active_store = store or _build_store(cfg)
-    active_retriever = retriever or LocalHybridRetriever()
+    active_retriever = retriever or _build_retriever(cfg)
     active_llm = llm or _build_llm(cfg)
+    corpus_provider = getattr(active_retriever, "list_documents", None)
     engine = VeritasEngine(
         store=active_store,
         retriever=active_retriever,
         llm=active_llm,
         settings=cfg,
-        cag_corpus_provider=active_retriever.list_documents,
+        cag_corpus_provider=corpus_provider,
     )
     limiter = SlidingWindowRateLimiter(max_requests_per_minute=cfg.rate_limit_rpm)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-        for doc in active_retriever.list_documents():
-            await active_store.set_doc_version("default", doc.doc_id, doc.version_hash)
+        if isinstance(active_retriever, LocalHybridRetriever):
+            for doc in active_retriever.list_documents():
+                await active_store.set_doc_version("default", doc.doc_id, doc.version_hash)
         yield
 
     app = FastAPI(title="VeritasRoute", version=__version__, lifespan=lifespan)
@@ -148,12 +177,18 @@ def create_app(
             return JSONResponse(status_code=503, content={"status": "not_ready", "error": str(exc)})
         if not ok:
             return JSONResponse(status_code=503, content={"status": "not_ready"})
+        active_llm_label = (
+            "mock"
+            if isinstance(active_llm, DeterministicMockLLM)
+            else f"{cfg.llm_provider}:{cfg.llm_model}"
+        )
         return JSONResponse(
             status_code=200,
             content={
                 "status": "ready",
                 "cache_backend": cfg.cache_backend,
-                "llm_provider": cfg.llm_provider,
+                "retriever_backend": cfg.retriever_backend,
+                "llm_provider": active_llm_label,
             },
         )
 
@@ -208,8 +243,10 @@ def create_app(
 
     @app.get("/v1/docs")
     async def list_docs() -> dict[str, Any]:
-        docs = [d.model_dump() for d in active_retriever.list_documents()]
-        return {"documents": docs}
+        if isinstance(active_retriever, LocalHybridRetriever):
+            docs = [d.model_dump() for d in active_retriever.list_documents()]
+            return {"documents": docs, "backend": "local"}
+        return {"documents": [], "backend": cfg.retriever_backend}
 
     @app.post("/v1/domains/cag")
     async def toggle_cag_domain(payload: CagDomainToggle) -> dict[str, Any]:
@@ -221,11 +258,15 @@ def create_app(
 
     @app.post("/v1/events/doc-updated")
     async def doc_updated_webhook(event: DocUpdateEvent) -> dict[str, Any]:
-        updated = active_retriever.bump_document(
-            doc_id=event.doc_id,
-            new_text=event.new_text,
-            new_version=event.new_version,
-            new_acl_tokens=event.new_acl_tokens,
+        updated = (
+            active_retriever.bump_document(
+                doc_id=event.doc_id,
+                new_text=event.new_text,
+                new_version=event.new_version,
+                new_acl_tokens=event.new_acl_tokens,
+            )
+            if isinstance(active_retriever, LocalHybridRetriever)
+            else None
         )
         target_version = (
             updated.version_hash
@@ -256,9 +297,10 @@ def create_app(
     @app.post("/v1/demo/reset")
     async def demo_reset() -> dict[str, str]:
         await active_store.clear_all()
-        for doc in default_sample_documents():
-            active_retriever.upsert_document(doc)
-            await active_store.set_doc_version("default", doc.doc_id, doc.version_hash)
+        if isinstance(active_retriever, LocalHybridRetriever):
+            for doc in default_sample_documents():
+                active_retriever.upsert_document(doc)
+                await active_store.set_doc_version("default", doc.doc_id, doc.version_hash)
         return {"status": "reset_complete"}
 
     return app

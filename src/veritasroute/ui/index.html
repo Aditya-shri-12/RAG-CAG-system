@@ -200,6 +200,16 @@
 <script>
 let docsCache = [];
 
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 async function refreshHealth() {
   try {
     const r = await fetch('/ready');
@@ -215,23 +225,27 @@ async function refreshHealth() {
 }
 
 async function refreshDocs() {
-  const r = await fetch('/v1/docs');
-  const d = await r.json();
-  docsCache = d.documents || [];
-  const sel = document.getElementById('editDocId');
-  const prev = sel.value;
-  sel.innerHTML = docsCache.map(doc => `<option value="${doc.doc_id}">${doc.doc_id} (${doc.version_hash})</option>`).join('');
-  if (prev && docsCache.some(x => x.doc_id === prev)) sel.value = prev;
-  loadSelectedDoc();
-  document.getElementById('docList').innerHTML = docsCache.map(doc => `
-    <div class="doc-item">
-      <div class="doc-head">
-        <strong>${doc.title}</strong>
-        <span><code>${doc.doc_id}</code> &bull; <code>${doc.version_hash}</code> &bull; ACL: <code>${doc.acl_tokens.join(',')}</code></span>
+  try {
+    const r = await fetch('/v1/docs');
+    const d = await r.json();
+    docsCache = d.documents || [];
+    const sel = document.getElementById('editDocId');
+    const prev = sel.value;
+    sel.innerHTML = docsCache.map(doc => `<option value="${escapeHtml(doc.doc_id)}">${escapeHtml(doc.doc_id)} (${escapeHtml(doc.version_hash)})</option>`).join('');
+    if (prev && docsCache.some(x => x.doc_id === prev)) sel.value = prev;
+    loadSelectedDoc();
+    document.getElementById('docList').innerHTML = docsCache.map(doc => `
+      <div class="doc-item">
+        <div class="doc-head">
+          <strong>${escapeHtml(doc.title)}</strong>
+          <span><code>${escapeHtml(doc.doc_id)}</code> &bull; <code>${escapeHtml(doc.version_hash)}</code> &bull; ACL: <code>${escapeHtml(doc.acl_tokens.join(','))}</code></span>
+        </div>
+        <div class="muted">${escapeHtml(doc.text)}</div>
       </div>
-      <div class="muted">${doc.text}</div>
-    </div>
-  `).join('');
+    `).join('');
+  } catch (err) {
+    console.error('Failed to load docs:', err);
+  }
 }
 
 function loadSelectedDoc() {
@@ -243,31 +257,39 @@ function loadSelectedDoc() {
 }
 
 async function refreshReport() {
-  const r = await fetch('/v1/shadow/report');
-  const d = await r.json();
-  const s = d.summary;
-  document.getElementById('stTotal').textContent = s.total_evaluated;
-  document.getElementById('stNaiveUsr').textContent = (s.naive_usr * 100).toFixed(1) + '%';
-  document.getElementById('stGroundedUsr').textContent = (s.grounded_usr * 100).toFixed(1) + '%';
-  document.getElementById('stBlocked').textContent = s.unsafe_hits_blocked;
+  try {
+    const r = await fetch('/v1/shadow/report');
+    const d = await r.json();
+    const s = d.summary;
+    document.getElementById('stTotal').textContent = s.total_evaluated;
+    document.getElementById('stNaiveUsr').textContent = (s.naive_usr * 100).toFixed(1) + '%';
+    document.getElementById('stGroundedUsr').textContent = (s.grounded_usr * 100).toFixed(1) + '%';
+    document.getElementById('stBlocked').textContent = s.unsafe_hits_blocked;
+  } catch (err) {
+    console.error('Failed to load shadow report:', err);
+  }
 }
 
 async function sendQuery() {
-  const query = document.getElementById('queryInput').value.trim();
-  const histText = document.getElementById('historyInput').value.trim();
-  const domain = document.getElementById('domainInput').value;
-  const enable_cag = document.getElementById('cagToggle').checked;
-  const acls = document.getElementById('aclInput').value.split(',').map(s => s.trim()).filter(Boolean);
-  const history = histText ? [{ role: 'user', content: histText }] : [];
+  try {
+    const query = document.getElementById('queryInput').value.trim();
+    const histText = document.getElementById('historyInput').value.trim();
+    const domain = document.getElementById('domainInput').value;
+    const enable_cag = document.getElementById('cagToggle').checked;
+    const acls = document.getElementById('aclInput').value.split(',').map(s => s.trim()).filter(Boolean);
+    const history = histText ? [{ role: 'user', content: histText }] : [];
 
-  const r = await fetch('/v1/query', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, domain, history, acl_tokens: acls, user_id: 'demo-' + (acls[0] || 'anon'), compare_naive: true, enable_cag })
-  });
-  const res = await r.json();
-  renderResult(res);
-  await refreshReport();
+    const r = await fetch('/v1/query', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, domain, history, acl_tokens: acls, user_id: 'demo-' + (acls[0] || 'anon'), compare_naive: true, enable_cag })
+    });
+    const res = await r.json();
+    renderResult(res);
+    await refreshReport();
+  } catch (err) {
+    console.error('Query failed:', err);
+  }
 }
 
 function renderResult(res) {
@@ -281,9 +303,9 @@ function renderResult(res) {
     : `Canonical query: "${res.canonical_query}" (cache_eligible=${res.cache_eligible})`;
 
   if (res.route_taken === 'cag_lane') {
-    document.getElementById('groundedStatus').innerHTML = `<span class="pill pass">CAG PREFIX HIT (No Retrieval | ${res.cag_prefix_key || ''})</span>`;
+    document.getElementById('groundedStatus').innerHTML = `<span class="pill pass">CAG PREFIX HIT (No Retrieval | ${escapeHtml(res.cag_prefix_key || '')})</span>`;
   } else if (res.cag_fallback_triggered) {
-    document.getElementById('groundedStatus').innerHTML = `<span class="pill neutral">CAG GAP DETECTED &rarr; RAG FALLBACK (${res.cag_prefix_key || ''})</span>`;
+    document.getElementById('groundedStatus').innerHTML = `<span class="pill neutral">CAG GAP DETECTED &rarr; RAG FALLBACK (${escapeHtml(res.cag_prefix_key || '')})</span>`;
   } else {
     document.getElementById('groundedStatus').innerHTML = res.cache_hit
       ? `<span class="pill pass">SAFE CACHE HIT (LLM skipped)</span>`
@@ -302,7 +324,7 @@ function renderResult(res) {
       ['G4 Support', gr.gate_fresh_support],
     ];
     gbox.innerHTML = items.map(([label, g]) =>
-      `<span class="pill ${g.passed ? 'pass' : 'fail'}" title="${g.detail}">${label}: ${g.passed ? 'PASS' : 'FAIL'}</span>`
+      `<span class="pill ${g.passed ? 'pass' : 'fail'}" title="${escapeHtml(g.detail)}">${escapeHtml(label)}: ${g.passed ? 'PASS' : 'FAIL'}</span>`
     ).join('');
   } else {
     gbox.innerHTML = `<span class="muted">No prior cached candidate evaluated yet.</span>`;
@@ -315,8 +337,8 @@ function renderResult(res) {
     document.getElementById('naiveReason').textContent = '';
   } else {
     document.getElementById('naiveStatus').innerHTML = nc.is_stale_or_unsafe
-      ? `<span class="pill fail">UNSAFE HIT SERVED (sim=${nc.query_similarity})</span>`
-      : `<span class="pill pass">SAFE HIT (sim=${nc.query_similarity})</span>`;
+      ? `<span class="pill fail">UNSAFE HIT SERVED (sim=${escapeHtml(nc.query_similarity)})</span>`
+      : `<span class="pill pass">SAFE HIT (sim=${escapeHtml(nc.query_similarity)})</span>`;
     document.getElementById('naiveAnswer').textContent = nc.candidate_answer || '';
     document.getElementById('naiveReason').textContent = nc.unsafe_reason ? `Why unsafe: ${nc.unsafe_reason}` : '';
   }
@@ -346,18 +368,21 @@ async function resetDemo() {
 
 async function runPreset(name) {
   if (name === 'refund1') {
+    document.getElementById('cagToggle').checked = false;
     document.getElementById('aclInput').value = 'public';
     document.getElementById('domainInput').value = 'general';
     document.getElementById('historyInput').value = '';
     document.getElementById('queryInput').value = 'What is the refund window for the Enterprise Plan?';
     await sendQuery();
   } else if (name === 'refundParaphrase') {
+    document.getElementById('cagToggle').checked = false;
     document.getElementById('aclInput').value = 'public';
     document.getElementById('domainInput').value = 'general';
     document.getElementById('historyInput').value = '';
     document.getElementById('queryInput').value = 'Enterprise Plan refund window policy?';
     await sendQuery();
   } else if (name === 'driftAttack') {
+    document.getElementById('cagToggle').checked = false;
     document.getElementById('editDocId').value = 'policy-refund';
     loadSelectedDoc();
     document.getElementById('editText').value = 'Enterprise Plan customers now have a 30-day full refund window on annual billing. Starter Plan has a 7-day window.';
@@ -368,12 +393,14 @@ async function runPreset(name) {
     document.getElementById('queryInput').value = 'What is the refund window for the Enterprise Plan?';
     await sendQuery();
   } else if (name === 'multiTurn') {
+    document.getElementById('cagToggle').checked = false;
     document.getElementById('aclInput').value = 'public';
     document.getElementById('domainInput').value = 'general';
     document.getElementById('historyInput').value = 'Tell me about Enterprise Plan refund policy';
     document.getElementById('queryInput').value = 'What is its refund window?';
     await sendQuery();
   } else if (name === 'aclAdmin') {
+    document.getElementById('cagToggle').checked = false;
     document.getElementById('aclInput').value = 'dept:sec, role:admin';
     document.getElementById('domainInput').value = 'security';
     document.getElementById('historyInput').value = '';

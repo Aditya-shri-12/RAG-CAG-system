@@ -265,7 +265,7 @@ class SQLiteCacheStore:
                 """,
                 (
                     comparison.request_id,
-                    "default",
+                    comparison.tenant_id,
                     comparison.model_dump_json(),
                     comparison.created_at.isoformat(),
                 ),

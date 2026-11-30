@@ -8,7 +8,7 @@ _CHAT_META_PATTERNS = (
     re.compile(r"\b(your|previous|last|earlier)\s+(answer|response|message|point|bullet)\b", re.I),
     re.compile(r"\b(what\s+did\s+you\s+just\s+say|summarize\s+that|repeat\s+that|rephrase\s+that)\b", re.I),
 )
-_PRONOUN_RE = re.compile(r"\b(it|its|it's|that|this|they|their|them|those|same|one)\b", re.I)
+_PRONOUN_RE = re.compile(r"\b(it|its|it's|that|this|they|their|them|those|same)\b", re.I)
 _TOPIC_STOPWORDS = frozenset(
     {
         "what",
@@ -107,7 +107,9 @@ def resolve_referents(query: str, history: list[ChatMessage]) -> ReferentResolut
 
     stripped = _PRONOUN_RE.sub("", cleaned)
     stripped = re.sub(r"\s+", " ", stripped).strip(" ?.,:")
-    canonical = f"{anchor} {stripped}".strip() + "?"
+    canonical = f"{anchor} {stripped}".strip()
+    if not canonical.endswith("?"):
+        canonical += "?"
     return ReferentResolution(
         original_query=cleaned,
         canonical_query=canonical,

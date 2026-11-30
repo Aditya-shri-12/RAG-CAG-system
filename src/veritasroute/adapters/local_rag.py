@@ -165,13 +165,14 @@ class LocalHybridRetriever:
         bm25 = BM25Okapi(tokenized_corpus)
         q_tokens = _TOKEN_RE.findall(query.lower())
         bm25_scores = bm25.get_scores(q_tokens) if q_tokens else [0.0] * len(permitted_docs)
-        max_bm25 = max(float(max(bm25_scores)), 1e-6)
+        raw_bm25 = [max(0.0, float(s)) for s in bm25_scores]
+        max_bm25 = max(raw_bm25, default=0.0)
 
         q_vec = self.embedder.embed(query)
         ranked: list[RetrievedChunk] = []
         for idx, doc in enumerate(permitted_docs):
             dense_score = cosine_similarity(q_vec, self._chunk_vecs[doc.doc_id])
-            bm25_norm = float(bm25_scores[idx]) / max_bm25
+            bm25_norm = (raw_bm25[idx] / max_bm25) if max_bm25 > 1e-9 else 0.0
             hybrid_score = round(0.55 * dense_score + 0.45 * bm25_norm, 4)
             ranked.append(
                 RetrievedChunk(

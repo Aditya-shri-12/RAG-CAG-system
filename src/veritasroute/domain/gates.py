@@ -47,16 +47,75 @@ _STOPWORDS = frozenset(
     }
 )
 _NEGATION_WORDS = frozenset({"no", "not", "never", "none", "cannot", "can't", "won't", "without"})
-_TOKEN_RE = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*")
+_NUMBER_WORD_MAP: dict[str, str] = {
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+    "eleven": "11",
+    "twelve": "12",
+    "thirteen": "13",
+    "fourteen": "14",
+    "fifteen": "15",
+    "sixteen": "16",
+    "seventeen": "17",
+    "eighteen": "18",
+    "nineteen": "19",
+    "twenty": "20",
+    "twenty-five": "25",
+    "thirty": "30",
+    "forty": "40",
+    "fifty": "50",
+    "sixty": "60",
+    "seventy": "70",
+    "eighty": "80",
+    "ninety": "90",
+    "hundred": "100",
+}
+_TOKEN_RE = re.compile(r"[a-z0-9]+(?:['._-][a-z0-9]+)*")
 _NUMBER_RE = re.compile(r"\b\d+(?:\.\d+)?%?\b")
 
 
+def _stem_token(token: str) -> str:
+    """Normalize simple English inflections so paraphrased answers match fresh evidence."""
+    if len(token) > 5 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 5 and token.endswith("ing"):
+        return token[:-3]
+    if len(token) > 4 and token.endswith("ed"):
+        return token[:-2]
+    if len(token) > 4 and token.endswith("es"):
+        return token[:-2]
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
+
 def _content_tokens(text: str) -> set[str]:
-    return {t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 1}
+    tokens: set[str] = set()
+    for raw in _TOKEN_RE.findall(text.lower()):
+        raw_str = str(raw)
+        if raw_str in _STOPWORDS or len(raw_str) <= 1:
+            continue
+        mapped = _NUMBER_WORD_MAP.get(raw_str, raw_str)
+        tokens.add(mapped if mapped.isdigit() else _stem_token(mapped))
+    return tokens
 
 
 def _numeric_tokens(text: str) -> set[str]:
-    return set(_NUMBER_RE.findall(text.lower()))
+    nums = set(_NUMBER_RE.findall(text.lower()))
+    for word in _TOKEN_RE.findall(text.lower()):
+        word_str = str(word)
+        if word_str in _NUMBER_WORD_MAP:
+            nums.add(_NUMBER_WORD_MAP[word_str])
+    return nums
 
 
 def compute_evidence_overlap(
@@ -65,21 +124,22 @@ def compute_evidence_overlap(
 ) -> float:
     """Measure how strongly fresh retrieval covers the candidate answer's cited sources.
 
-    Uses cited-chunk recall (with doc-id recall fallback weight) rather than raw Jaccard so
-    increasing retrieval top-k does not artificially penalize valid hits.
+    Weights top-ranked fresh evidence (``top1_match``) alongside cited-chunk and doc-id recall
+    so newly accessible higher-ranked docs (e.g., higher-ACL callers) invalidate weaker caches.
     """
     if not candidate.cited_sources or not fresh_chunks:
         return 0.0
 
     cited_chunk_ids = {src.chunk_id for src in candidate.cited_sources}
     fresh_chunk_ids = {chunk.chunk_id for chunk in fresh_chunks}
+    top1_match = 1.0 if fresh_chunks[0].chunk_id in cited_chunk_ids else 0.0
     chunk_recall = len(cited_chunk_ids & fresh_chunk_ids) / len(cited_chunk_ids)
 
     cited_doc_ids = {src.doc_id for src in candidate.cited_sources}
     fresh_doc_ids = {chunk.doc_id for chunk in fresh_chunks}
     doc_recall = len(cited_doc_ids & fresh_doc_ids) / len(cited_doc_ids)
 
-    return round(0.75 * chunk_recall + 0.25 * doc_recall, 4)
+    return round(0.55 * top1_match + 0.30 * chunk_recall + 0.15 * doc_recall, 4)
 
 
 def compute_fresh_evidence_support(
@@ -144,6 +204,10 @@ def evaluate_grounded_gates(
         version_detail = "no_cited_sources"
     else:
         for src in candidate.cited_sources:
+            if not src.version_hash or not src.version_hash.strip():
+                version_ok = False
+                version_detail = f"empty_version_hash:{src.doc_id}"
+                break
             live_ver = live_doc_versions.get(src.doc_id)
             if live_ver is None or live_ver != src.version_hash:
                 version_ok = False
@@ -167,12 +231,19 @@ def evaluate_grounded_gates(
     # Gate 4: Fresh-evidence support
     support, support_detail = compute_fresh_evidence_support(candidate.answer_text, fresh_chunks)
     g4_ok = support >= thresholds.fresh_support and support_detail == "supported"
+    g4_detail = (
+        "supported"
+        if g4_ok
+        else (
+            f"score={support:.3f} < {thresholds.fresh_support}"
+            if support_detail == "supported"
+            else f"{support_detail} (score={support:.3f})"
+        )
+    )
     g4 = GateCheckResult(
         passed=g4_ok,
         score=support,
-        detail=support_detail
-        if g4_ok
-        else f"{support_detail} (score={support:.3f} < {thresholds.fresh_support})",
+        detail=g4_detail,
     )
 
     all_passed = g1.passed and g3.passed and g_acl.passed and g2.passed and g4.passed

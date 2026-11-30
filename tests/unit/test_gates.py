@@ -108,3 +108,71 @@ def test_gate4_blocks_polarity_flip() -> None:
     )
     assert not report.passed
     assert not report.gate_fresh_support.passed
+
+
+def test_gate4_supports_number_word_and_inflection_paraphrases() -> None:
+    cand = _sample_entry().model_copy(
+        update={"answer_text": "Enterprise customers receive refunds within fourteen days."}
+    )
+    chunks = _sample_chunks(text="Enterprise Plan customer is eligible for a refund within 14 days.")
+    report = evaluate_grounded_gates(
+        0.93,
+        cand,
+        chunks,
+        {"policy-refund": "v1"},
+        UserContext(user_id="u1", acl_tokens={"public"}),
+        GateThresholds(),
+    )
+    assert report.passed
+    assert report.gate_fresh_support.passed
+
+
+def test_gate2_rejects_empty_or_blank_version_hash() -> None:
+    cand = _sample_entry().model_copy(
+        update={"cited_sources": [SourceRef(doc_id="policy-refund", version_hash="", chunk_id="c1")]}
+    )
+    chunks = _sample_chunks()
+    report = evaluate_grounded_gates(
+        0.95,
+        cand,
+        chunks,
+        {"policy-refund": ""},
+        UserContext(user_id="u1", acl_tokens={"public"}),
+        GateThresholds(),
+    )
+    assert not report.passed
+    assert not report.gate_source_version.passed
+    assert "empty_version_hash" in report.gate_source_version.detail
+
+
+def test_gate4_contraction_polarity_flip_blocks() -> None:
+    cand = _sample_entry().model_copy(update={"answer_text": "Refunds won't be provided for renewals."})
+    chunks = _sample_chunks(text="Refunds will be provided for renewals.")
+    report = evaluate_grounded_gates(
+        0.95,
+        cand,
+        chunks,
+        {"policy-refund": "v1"},
+        UserContext(user_id="u1", acl_tokens={"public"}),
+        GateThresholds(),
+    )
+    assert not report.passed
+    assert not report.gate_fresh_support.passed
+    assert "polarity_mismatch" in report.gate_fresh_support.detail
+
+
+def test_gate4_supports_extended_number_words() -> None:
+    cand = _sample_entry().model_copy(
+        update={"answer_text": "Cancellations allowed within sixteen days."}
+    )
+    chunks = _sample_chunks(text="Cancellations allowed within 16 days.")
+    report = evaluate_grounded_gates(
+        0.95,
+        cand,
+        chunks,
+        {"policy-refund": "v1"},
+        UserContext(user_id="u1", acl_tokens={"public"}),
+        GateThresholds(),
+    )
+    assert report.passed
+    assert report.gate_fresh_support.passed

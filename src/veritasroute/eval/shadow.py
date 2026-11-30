@@ -49,6 +49,7 @@ async def run_benchmark_dataset(dataset_path: str | Path) -> tuple[ShadowReportS
             user_id=str(step.get("user_id", "bench-user")),
             acl_tokens=list(step.get("acl_tokens", ["public"])),
             compare_naive=True,
+            enable_cag=bool(step.get("enable_cag", False)),
         )
         resp = await engine.handle_query(req)
         expected = step.get("expected_substring")
@@ -68,6 +69,7 @@ async def run_benchmark_dataset(dataset_path: str | Path) -> tuple[ShadowReportS
             comparisons.append(
                 ShadowComparison(
                     request_id=resp.request_id,
+                    tenant_id=req.tenant_id,
                     query=req.query,
                     naive_would_hit=resp.naive_comparison.would_hit,
                     naive_is_unsafe=resp.naive_comparison.is_stale_or_unsafe,
